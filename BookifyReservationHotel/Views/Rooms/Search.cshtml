@@ -1,0 +1,156 @@
+﻿@model BookifyReservationHotel.Models.ViewModels.Rooms.RoomSearchViewModel
+@{
+    ViewData["Title"] = "Search Rooms";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <!-- Filters Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filters</h5>
+                </div>
+      <div class="card-body">
+    <form method="get" id="filterForm">
+        <!-- Check-in / Check-out Dates -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Check-in Date</label>
+            <input type="date" class="form-control" name="CheckInDate" value="@(Model.CheckInDate.ToString("yyyy-MM-dd"))">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Check-out Date</label>
+            <input type="date" class="form-control" name="CheckOutDate" value="@(Model.CheckOutDate.ToString("yyyy-MM-dd"))">
+        </div>
+
+        <!-- Price Range -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Price Range (per night)</label>
+            <div class="row g-2">
+                <div class="col">
+                    <input type="number" class="form-control" name="MinPrice" placeholder="Min" value="@Model.MinPrice">
+                </div>
+                <div class="col">
+                    <input type="number" class="form-control" name="MaxPrice" placeholder="Max" value="@Model.MaxPrice">
+                </div>
+            </div>
+        </div>
+
+        <!-- Capacity -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Minimum Capacity</label>
+            <select class="form-select" name="Guests">
+    <option value="">Any Capacity</option>
+    @for (int i = 1; i <= 10; i++)
+    {
+        if (Model.MinCapacity == i)
+        {
+            <option value="@i" selected>@i Guest@(i > 1 ? "s" : "")</option>
+        }
+        else
+        {
+            <option value="@i">@i Guest@(i > 1 ? "s" : "")</option>
+        }
+    }
+</select>
+
+        </div>
+
+        <!-- Amenities -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Amenities</label>
+            <div class="form-check">
+                @foreach (var amenity in Model.AvailableAmenities)
+                {
+                    <div class="mb-2">
+                        <input class="form-check-input" type="checkbox" name="SelectedAmenityIds" value="@amenity.Id" 
+                               @(Model.SelectedAmenityIds != null && Model.SelectedAmenityIds.Contains(amenity.Id) ? "checked" : "")>
+                        <label class="form-check-label">@amenity.Name</label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-2">
+            <i class="fas fa-filter me-2"></i>Apply Filters
+        </button>
+
+        <a href="@Url.Action("Search")" class="btn btn-outline-secondary w-100">
+            <i class="fas fa-times me-2"></i>Clear Filters
+        </a>
+    </form>
+</div>
+
+
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="col-lg-9">
+            @if (Model.Results != null && Model.Results.Any())
+            {
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5>Found @Model.Results.Count room@(Model.Results.Count != 1 ? "s" : "")</h5>
+                    <div class="text-muted small">
+                        @Model.CheckInDate.ToString("MMM dd") - @Model.CheckOutDate.ToString("MMM dd") • @Model.Guests Guest@(Model.Guests > 1 ? "s" : "")
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    @foreach (var room in Model.Results)
+                    {
+                        var imageUrl = room.Name.ToLower() switch
+{
+    string n when n.Contains("standard") => "https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=900&q=80",
+    string n when n.Contains("deluxe")   => "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+    string n when n.Contains("executive") => "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+    _ => "/images/room-placeholder.jpg"
+};
+
+
+                        <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                            <div class="card border-0 shadow-lg h-100 rounded-4 overflow-hidden transition-all">
+                                <div class="position-relative">
+                                    <img src="@imageUrl" class="card-img-top" alt="@room.Name" style="height: 240px; object-fit: cover;">
+                                    <div class="position-absolute top-0 end-0 m-3">
+                                        <span class="badge bg-primary fs-6 px-3 py-2 shadow">@room.PricePerNight.ToString("C") / night</span>
+                                    </div>
+                                </div>
+                                <div class="card-body text-center p-4 d-flex flex-column">
+                                    <h5 class="fw-bold mb-2">@room.Name</h5>
+                                    <p class="text-muted small flex-grow-1">@room.Description</p>
+                                    <div class="mt-auto">
+                                        <a asp-action="Details" asp-route-id="@room.Id"
+                                           class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+                                            <i class="fas fa-eye me-2"></i>View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            }
+            else if (Model.Results != null)
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No rooms found</h4>
+                    <p class="text-muted">Try adjusting your filters or search dates.</p>
+                    <a href="@Url.Action("Index")" class="btn btn-primary">View All Rooms</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <script>
+        AOS.init({ duration: 900, once: true });
+    </script>
+}

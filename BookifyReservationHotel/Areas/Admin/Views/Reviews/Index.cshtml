@@ -1,0 +1,258 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.ReviewDto>
+
+@{
+    ViewData["Title"] = "Reviews Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    // Helper function
+    string Truncate(string value, int maxLength)
+    {
+        if (string.IsNullOrEmpty(value)) return value;
+        return value.Length <= maxLength ? value : value.Substring(0, maxLength) + "...";
+    }
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Reviews Management</h1>
+        <div class="btn-group" role="group">
+            <a href="@Url.Action("Index", new { status = "pending" })"
+               class="btn btn-outline-warning @(ViewBag.SelectedStatus == "pending" ? "active" : "")">
+                <i class="fas fa-clock"></i> Pending (@Model.Count(r => !r.IsApproved))
+            </a>
+            <a href="@Url.Action("Index", new { status = "approved" })"
+               class="btn btn-outline-success @(ViewBag.SelectedStatus == "approved" ? "active" : "")">
+                <i class="fas fa-check"></i> Approved (@Model.Count(r => r.IsApproved))
+            </a>
+            <a href="@Url.Action("Index")"
+               class="btn btn-outline-secondary @(string.IsNullOrEmpty(ViewBag.SelectedStatus) ? "active" : "")">
+                <i class="fas fa-list"></i> All Reviews
+            </a>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Search & Filter</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="form-inline">
+                <div class="form-group mr-3 mb-2">
+                    <input type="text" class="form-control" name="search"
+                           placeholder="Search reviews..." value="@ViewBag.SearchTerm">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <select class="form-control" name="roomTypeId">
+                        <option value="">All Room Types</option>
+                        @if (ViewBag.RoomTypes != null)
+                        {
+                            @foreach (var roomType in ViewBag.RoomTypes as IEnumerable<Bookify.Core.DTOs.RoomTypeDto>)
+                            {
+                                <option value="@roomType.Id"
+                                        selected="@(ViewBag.SelectedRoomTypeId?.ToString() == roomType.Id.ToString())">
+                                    @roomType.Name
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary mb-2 ml-2">
+                    <i class="fas fa-sync"></i> Clear
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reviews Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Customer Reviews</h6>
+            <span class="badge badge-primary">
+                @Model.Count() review(s)
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Review</th>
+                            <th>Room Type</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var review in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@review.UserName</strong>
+                                    <div class="small text-muted">@review.Title</div>
+                                    <div class="mt-1">@Truncate(review.Comment, 100)</div>
+                                </td>
+                                <td>@review.RoomTypeName</td>
+                                <td>
+                                    <div class="rating">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="fas fa-star @(i <= review.Rating ? "text-warning" : "text-muted")"></i>
+                                        }
+                                        <span class="ml-1">(@review.Rating)</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-@(review.IsApproved ? "success" : "warning")">
+                                        @(review.IsApproved ? "Approved" : "Pending")
+                                    </span>
+                                </td>
+                                <td>@review.CreatedDate.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Details", new { id = review.Id })"
+                                           class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+
+                                        @if (!review.IsApproved)
+                                        {
+                                            <form method="post" action="@Url.Action("Approve", new { id = review.Id })"
+                                                  class="d-inline" onsubmit="return confirm('Approve this review?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-success btn-sm">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </form>
+
+                                            <form method="post" action="@Url.Action("Reject", new { id = review.Id })"
+                                                  class="d-inline" onsubmit="return confirm('Reject this review?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <form method="post" action="@Url.Action("Delete", new { id = review.Id })"
+                                              class="d-inline" onsubmit="return confirm('Delete this review?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No reviews found</h4>
+                    <p class="text-muted">Try changing your search criteria</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Statistics Card -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Reviews
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Count()</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-comments fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Approved Reviews
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Count(r => r.IsApproved)</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Pending Reviews
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Count(r => !r.IsApproved)</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Average Rating
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @(Model.Any() ? Model.Average(r => r.Rating).ToString("N1") : "0.0")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-star fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                pageLength: 25,
+                order: [[4, 'desc']],
+                columnDefs: [
+                    { orderable: false, targets: [5] } // Disable sorting on Actions column
+                ]
+            });
+        });
+    </script>
+}

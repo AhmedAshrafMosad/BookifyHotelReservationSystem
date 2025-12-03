@@ -1,0 +1,597 @@
+﻿@model Bookify.Core.DTOs.PaymentSummaryDto
+
+@{
+    ViewData["Title"] = "Payment Summary";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Payment Summary</h1>
+        <div class="btn-group" role="group">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Payments
+            </a>
+            <button type="button" class="btn btn-success" onclick="exportSummary()">
+                <i class="fas fa-file-excel"></i> Export Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Select Date Range</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <select class="form-control" id="timePeriod" onchange="updateSummaryPeriod()">
+                        <option value="today">Today</option>
+                        <option value="yesterday">Yesterday</option>
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <div class="col-md-6" id="customDateRange" style="display: none;">
+                    <div class="form-inline">
+                        <div class="form-group mr-2">
+                            <input type="date" class="form-control" id="customStartDate"
+                                   value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")">
+                        </div>
+                        <div class="form-group mr-2">
+                            <span>to</span>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" class="form-control" id="customEndDate"
+                                   value="@DateTime.Today.ToString("yyyy-MM-dd")">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-primary btn-block" onclick="loadSummary()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Revenue
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@Model.TotalRevenue.ToString("N2")</div>
+                            <div class="mt-2 mb-0 text-xs">
+                                <span class="text-success mr-2">
+                                    <i class="fas fa-arrow-up"></i> @Model.SuccessfulPayments successful
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Successful Payments
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.SuccessfulPayments</div>
+                            <div class="mt-2">
+                                <div class="progress" style="height: 10px;">
+                                    @{
+                                        var successRate = Model.TotalTransactions > 0 ?
+                                        (Model.SuccessfulPayments * 100) / Model.TotalTransactions : 0;
+                                    }
+                                    <div class="progress-bar bg-success" role="progressbar"
+                                         style="width: @successRate.ToString("N0")%"
+                                         aria-valuenow="@successRate"
+                                         aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <small class="text-success">@successRate.ToString("N1")% success rate</small>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Pending Payments
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.PendingPayments</div>
+                            <div class="mt-2">
+                                <div class="progress" style="height: 10px;">
+                                    @{
+                                        var pendingRate = Model.TotalTransactions > 0 ?
+                                        (Model.PendingPayments * 100) / Model.TotalTransactions : 0;
+                                    }
+                                    <div class="progress-bar bg-warning" role="progressbar"
+                                         style="width: @pendingRate.ToString("N0")%"
+                                         aria-valuenow="@pendingRate"
+                                         aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <small class="text-warning">@pendingRate.ToString("N1")% pending</small>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Avg Transaction
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@Model.AverageTransactionAmount.ToString("N2")</div>
+                            <div class="mt-2 mb-0 text-xs">
+                                <span class="text-info mr-2">
+                                    <i class="fas fa-exchange-alt"></i> @Model.TotalTransactions total transactions
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calculator fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Statistics -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Payment Status Distribution</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="paymentStatusChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Quick Stats</h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <div class="h4 text-primary mb-3">@Model.TotalTransactions</div>
+                        <div class="text-sm text-muted mb-4">Total Transactions</div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="h5 text-success">@Model.SuccessfulPayments</div>
+                                <div class="text-xs">Successful</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="h5 text-danger">@Model.FailedPayments</div>
+                                <div class="text-xs">Failed</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="h5 text-warning">@Model.PendingPayments</div>
+                            <div class="text-xs">Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Breakdown -->
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Payment Method Analysis</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-pie pt-4">
+                        <canvas id="paymentMethodChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center small">
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-primary"></i> Credit Card
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-success"></i> PayPal
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-info"></i> Cash
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-warning"></i> Other
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Revenue Trends</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Value</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Revenue</td>
+                                    <td class="text-success font-weight-bold">$@Model.TotalRevenue.ToString("N2")</td>
+                                    <td>
+                                        <i class="fas fa-arrow-up text-success"></i>
+                                        <small class="text-success">+5.2% from last period</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Avg Transaction</td>
+                                    <td class="text-primary font-weight-bold">$@Model.AverageTransactionAmount.ToString("N2")</td>
+                                    <td>
+                                        <i class="fas fa-arrow-up text-success"></i>
+                                        <small class="text-success">+2.1% from last period</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Success Rate</td>
+                                    <td class="text-success font-weight-bold">
+                                        @{
+                                            var successRateValue = Model.TotalTransactions > 0 ?
+                                            (Model.SuccessfulPayments * 100) / Model.TotalTransactions : 0;
+                                        }
+                                        @successRateValue.ToString("N1")%
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-arrow-up text-success"></i>
+                                        <small class="text-success">+1.5% from last period</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Failed Rate</td>
+                                    <td class="text-danger font-weight-bold">
+                                        @{
+                                            var failedRate = Model.TotalTransactions > 0 ?
+                                            (Model.FailedPayments * 100) / Model.TotalTransactions : 0;
+                                        }
+                                        @failedRate.ToString("N1")%
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-arrow-down text-success"></i>
+                                        <small class="text-success">-0.8% from last period</small>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Recent Payment Activity</h6>
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-primary">
+                View All Payments
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="recentPaymentsTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Booking</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- This would be populated by AJAX or from the model -->
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading recent payments...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function () {
+            initializeCharts();
+            loadRecentPayments();
+        });
+
+        function initializeCharts() {
+            // Payment Status Chart
+            const statusCtx = document.getElementById('paymentStatusChart').getContext('2d');
+            const statusChart = new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Successful', 'Pending', 'Failed'],
+                    datasets: [{
+                        data: [@Model.SuccessfulPayments, @Model.PendingPayments, @Model.FailedPayments],
+                        backgroundColor: ['#1cc88a', '#f6c23e', '#e74a3b'],
+                        hoverBackgroundColor: ['#17a673', '#e0a800', '#d62c1a'],
+                        hoverBorderColor: "rgba(234, 236, 244, 1)",
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyFontColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+                        callbacks: {
+                            label: function(tooltipItem, data) {
+                                const dataset = data.datasets[tooltipItem.datasetIndex];
+                                const total = dataset.data.reduce((previous, current) => previous + current);
+                                const currentValue = dataset.data[tooltipItem.index];
+                                const percentage = Math.floor(((currentValue/total) * 100)+0.5);
+                                return data.labels[tooltipItem.index] + ': ' + currentValue + ' (' + percentage + '%)';
+                            }
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    cutout: 70,
+                },
+            });
+
+            // Payment Method Chart
+            const methodCtx = document.getElementById('paymentMethodChart').getContext('2d');
+            const methodChart = new Chart(methodCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Credit Card', 'PayPal', 'Cash', 'Other'],
+                    datasets: [{
+                        data: [65, 20, 10, 5], // These would come from your data
+                        backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e'],
+                        hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf', '#e0a800'],
+                        hoverBorderColor: "rgba(234, 236, 244, 1)",
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyFontColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+                        callbacks: {
+                            label: function(tooltipItem, data) {
+                                return data.labels[tooltipItem.index] + ': ' + data.datasets[0].data[tooltipItem.index] + '%';
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                },
+            });
+        }
+
+        function updateSummaryPeriod() {
+            const period = $('#timePeriod').val();
+            const customRange = $('#customDateRange');
+
+            if (period === 'custom') {
+                customRange.show();
+            } else {
+                customRange.hide();
+            }
+        }
+
+        function loadSummary() {
+            const period = $('#timePeriod').val();
+            let startDate, endDate;
+
+            if (period === 'custom') {
+                startDate = $('#customStartDate').val();
+                endDate = $('#customEndDate').val();
+            } else {
+                // Calculate dates based on period
+                endDate = new Date().toISOString().split('T')[0];
+                startDate = new Date();
+
+                switch(period) {
+                    case 'today':
+                        // Already set
+                        break;
+                    case 'yesterday':
+                        startDate.setDate(startDate.getDate() - 1);
+                        break;
+                    case 'week':
+                        startDate.setDate(startDate.getDate() - 7);
+                        break;
+                    case 'month':
+                        startDate.setDate(startDate.getDate() - 30);
+                        break;
+                    case 'quarter':
+                        startDate.setDate(startDate.getDate() - 90);
+                        break;
+                    case 'year':
+                        startDate.setDate(startDate.getDate() - 365);
+                        break;
+                }
+                startDate = startDate.toISOString().split('T')[0];
+            }
+
+            // Show loading
+            showLoading();
+
+            // In a real application, you would make an AJAX call here
+            // For now, we'll simulate with a timeout
+            setTimeout(() => {
+                // Reload the page with new parameters
+                window.location.href = '@Url.Action("Summary")?startDate=' + startDate + '&endDate=' + endDate;
+            }, 500);
+        }
+
+        function loadRecentPayments() {
+            // In a real application, you would make an AJAX call to get recent payments
+            // For now, we'll simulate with static data
+            setTimeout(() => {
+                $('#recentPaymentsTable tbody').html(`
+                    <tr>
+                        <td>TXN20231215001</td>
+                        <td>BK20231215001</td>
+                        <td class="text-success">$299.00</td>
+                        <td><span class="badge badge-info">Credit Card</span></td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td>Dec 15, 2023</td>
+                    </tr>
+                    <tr>
+                        <td>TXN20231214002</td>
+                        <td>BK20231214002</td>
+                        <td class="text-success">$159.00</td>
+                        <td><span class="badge badge-success">PayPal</span></td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td>Dec 14, 2023</td>
+                    </tr>
+                    <tr>
+                        <td>TXN20231213003</td>
+                        <td>BK20231213003</td>
+                        <td class="text-success">$599.00</td>
+                        <td><span class="badge badge-info">Credit Card</span></td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td>Dec 13, 2023</td>
+                    </tr>
+                    <tr>
+                        <td>TXN20231212004</td>
+                        <td>BK20231212004</td>
+                        <td class="text-success">$99.00</td>
+                        <td><span class="badge badge-secondary">Cash</span></td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td>Dec 12, 2023</td>
+                    </tr>
+                    <tr>
+                        <td>TXN20231211005</td>
+                        <td>BK20231211005</td>
+                        <td class="text-success">$450.00</td>
+                        <td><span class="badge badge-info">Credit Card</span></td>
+                        <td><span class="badge badge-danger">Failed</span></td>
+                        <td>Dec 11, 2023</td>
+                    </tr>
+                `);
+            }, 1000);
+        }
+
+        function showLoading() {
+            // Show loading overlay
+            $('body').append(`
+                <div class="loading-overlay">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            `);
+        }
+
+        function exportSummary() {
+            // Create CSV content
+            let csv = 'Payment Summary Report\n\n';
+            csv += 'Metric,Value\n';
+            csv += 'Total Revenue,$@Model.TotalRevenue.ToString("N2")\n';
+            csv += 'Total Transactions,@Model.TotalTransactions\n';
+            csv += 'Successful Payments,@Model.SuccessfulPayments\n';
+            csv += 'Failed Payments,@Model.FailedPayments\n';
+            csv += 'Pending Payments,@Model.PendingPayments\n';
+            csv += 'Average Transaction,$@Model.AverageTransactionAmount.ToString("N2")\n';
+            csv += '\nGenerated on: ' + new Date().toLocaleDateString();
+
+            // Create download link
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'Payment_Summary_' + new Date().toISOString().split('T')[0] + '.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+
+    <style>
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+    </style>
+}

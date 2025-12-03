@@ -1,0 +1,104 @@
+﻿@model BookifyReservationHotel.Models.ViewModels.Rooms.RoomSearchViewModel
+@{
+    ViewData["Title"] = "Rooms & Suites";
+
+    string GetRoomImage(int roomId, string imageUrl)
+    {
+        if (!string.IsNullOrEmpty(imageUrl))
+        {
+            return imageUrl;
+        }
+
+        return roomId switch
+        {
+            1 => "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
+            2 => "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+            3 => "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+            4 => "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80",
+            _ => "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+        };
+    }
+}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary"><i class="fas fa-bed me-2"></i>Rooms & Suites</h1>
+            <p class="lead text-muted">Choose from our luxurious rooms designed for comfort.</p>
+        </div>
+        <!-- Search Form -->
+        <div class="card shadow-lg border-0 rounded-4 mb-5">
+            <div class="card-body p-4">
+                <form asp-action="Search" method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label>Room Type</label>
+                        <select class="form-select" name="RoomName">
+                            <option value="">All Room Types</option>
+                            <option value="Standard" selected="@(Model.RoomName == "Standard")">Standard Room</option>
+                            <option value="Deluxe" selected="@(Model.RoomName == "Deluxe")">Deluxe Room</option>
+                            <option value="Suite" selected="@(Model.RoomName == "Suite")">Suite</option>
+                            <option value="Family" selected="@(Model.RoomName == "Family")">Family Room</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Check-in</label>
+                        <input type="date" class="form-control" name="CheckInDate"
+                               value="@Model.CheckInDate.ToString("yyyy-MM-dd")"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-2">
+                        <label>Check-out</label>
+                        <input type="date" class="form-control" name="CheckOutDate"
+                               value="@Model.CheckOutDate.ToString("yyyy-MM-dd")"
+                               min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-2">
+                        <label>Guests</label>
+                        <select class="form-select" name="Guests">
+                            @for (int i = 1; i <= 10; i++)
+                            {
+                                var text = i == 1 ? "Guest" : "Guests";
+                                <option value="@i" selected="@(Model.Guests == i)">@i @text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Rooms Grid -->
+        <div class="row g-4">
+            @if (Model.Results != null && Model.Results.Any())
+            {
+                @foreach (var room in Model.Results)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <img class="card-img-top"
+                                 src="@GetRoomImage(room.Id, room.ImageUrls?.FirstOrDefault())"
+                                 alt="@room.Name"
+                                 style="height: 250px; object-fit: cover;"
+                                 onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'" />
+                            <div class="card-body">
+                                <h5>@room.Name</h5>
+                                <p>@room.Description</p>
+                                <p class="fw-bold text-primary">$@room.PricePerNight / night</p>
+                                <a asp-action="Details" asp-route-id="@room.Id" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-5 text-muted">
+                    <h4>No rooms available</h4>
+                </div>
+            }
+        </div>
+    </div>
+</section>

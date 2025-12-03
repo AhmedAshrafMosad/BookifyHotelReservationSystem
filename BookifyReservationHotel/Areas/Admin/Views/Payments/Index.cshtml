@@ -1,0 +1,257 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.PaymentDto>
+
+@{
+    ViewData["Title"] = "Payments Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Payments Management</h1>
+        <a href="@Url.Action("Summary")" class="btn btn-info">
+            <i class="fas fa-chart-pie"></i> View Summary
+        </a>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filter Payments</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row">
+                <div class="col-md-3 mb-2">
+                    <input type="text" class="form-control" name="TransactionId"
+                           placeholder="Transaction ID" value="@ViewBag.Filter?.TransactionId">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <select class="form-control" name="PaymentStatus">
+                        <option value="">All Status</option>
+                        <option value="Pending" selected="@(ViewBag.Filter?.PaymentStatus == "Pending")">Pending</option>
+                        <option value="Completed" selected="@(ViewBag.Filter?.PaymentStatus == "Completed")">Completed</option>
+                        <option value="Failed" selected="@(ViewBag.Filter?.PaymentStatus == "Failed")">Failed</option>
+                        <option value="Refunded" selected="@(ViewBag.Filter?.PaymentStatus == "Refunded")">Refunded</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <select class="form-control" name="PaymentMethod">
+                        <option value="">All Methods</option>
+                        <option value="CreditCard" selected="@(ViewBag.Filter?.PaymentMethod == "CreditCard")">Credit Card</option>
+                        <option value="PayPal" selected="@(ViewBag.Filter?.PaymentMethod == "PayPal")">PayPal</option>
+                        <option value="Cash" selected="@(ViewBag.Filter?.PaymentMethod == "Cash")">Cash</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <input type="date" class="form-control" name="StartDate"
+                           value="@(ViewBag.Filter?.StartDate?.ToString("yyyy-MM-dd"))">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <input type="date" class="form-control" name="EndDate"
+                           value="@(ViewBag.Filter?.EndDate?.ToString("yyyy-MM-dd"))">
+                </div>
+                <div class="col-md-1 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payments Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">All Payments</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Booking</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var payment in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@payment.TransactionId</strong>
+                                    @if (!string.IsNullOrEmpty(payment.LastFourDigits))
+                                    {
+                                        <div class="small text-muted">
+                                            **** @payment.LastFourDigits (@payment.CardType)
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <div>@payment.BookingConfirmationCode</div>
+                                    <small class="text-muted">Booking ID: @payment.BookingId</small>
+                                </td>
+                                <td>
+                                    <strong class="text-primary">$@payment.Amount.ToString("N2")</strong>
+                                    <div class="small">@payment.Currency</div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-info">@payment.PaymentMethod</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-@GetPaymentStatusColor(payment.PaymentStatus)">
+                                        @payment.PaymentStatus
+                                    </span>
+                                </td>
+                                <td>@payment.PaymentDate.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Details", new { id = payment.Id })"
+                                           class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+
+                                        @if (payment.PaymentStatus == "Pending")
+                                        {
+                                            <form method="post" action="@Url.Action("ProcessPayment", new { id = payment.Id })"
+                                                  class="d-inline" onsubmit="return confirm('Process this payment?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-success btn-sm">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (payment.PaymentStatus == "Completed")
+                                        {
+                                            <button type="button" class="btn btn-warning btn-sm"
+                                                    data-toggle="modal" data-target="#refundModal-@payment.Id">
+                                                <i class="fas fa-undo"></i>
+                                            </button>
+                                        }
+                                    </div>
+
+                                    <!-- Refund Modal -->
+                                    @if (payment.PaymentStatus == "Completed")
+                                    {
+                                        <div class="modal fade" id="refundModal-@payment.Id" tabindex="-1" role="dialog">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">Process Refund</h5>
+                                                        <button type="button" class="close" data-dismiss="modal">
+                                                            <span>&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    <form method="post" action="@Url.Action("Refund", new { id = payment.Id })">
+                                                        @Html.AntiForgeryToken()
+                                                        <div class="modal-body">
+                                                            <div class="form-group">
+                                                                <label>Refund Amount</label>
+                                                                <div class="input-group">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text">$</span>
+                                                                    </div>
+                                                                    <input type="number" class="form-control"
+                                                                           name="amount" value="@payment.Amount"
+                                                                           step="0.01" min="0.01" max="@payment.Amount">
+                                                                    <div class="input-group-append">
+                                                                        <span class="input-group-text">Max: @payment.Amount.ToString("N2")</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label>Refund Reason</label>
+                                                                <textarea name="reason" class="form-control"
+                                                                  rows="3" required></textarea>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary"
+                                                                    data-dismiss="modal">
+                                                                Cancel
+                                                            </button>
+                                                            <button type="submit" class="btn btn-warning">
+                                                                Process Refund
+                                                            </button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary Row -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="card border-left-primary shadow">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 text-center">
+                                    <div class="h5 text-primary">@Model.Count()</div>
+                                    <div class="text-sm">Total Transactions</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="h5 text-success">
+                                        $@Model.Where(p => p.PaymentStatus == "Completed").Sum(p => p.Amount).ToString("N2")
+                                    </div>
+                                    <div class="text-sm">Total Completed</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="h5 text-warning">
+                                        $@Model.Where(p => p.PaymentStatus == "Pending").Sum(p => p.Amount).ToString("N2")
+                                    </div>
+                                    <div class="text-sm">Total Pending</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="h5 text-danger">
+                                        $@Model.Where(p => p.PaymentStatus == "Refunded").Sum(p => p.Amount).ToString("N2")
+                                    </div>
+                                    <div class="text-sm">Total Refunded</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                pageLength: 25,
+                order: [[5, 'desc']],
+                columnDefs: [
+                    { orderable: false, targets: [6] } // Disable sorting on Actions column
+                ]
+            });
+        });
+    </script>
+}
+
+@functions {
+    private string GetPaymentStatusColor(string status)
+    {
+        return status switch
+        {
+            "Completed" => "success",
+            "Pending" => "warning",
+            "Failed" => "danger",
+            "Refunded" => "secondary",
+            "PartiallyRefunded" => "info",
+            _ => "secondary"
+        };
+    }
+}

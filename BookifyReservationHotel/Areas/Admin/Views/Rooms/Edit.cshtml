@@ -1,0 +1,273 @@
+﻿@model BookifyReservationHotel.Models.ViewModels.Admin.RoomFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Room";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Edit Room @Model.RoomNumber</h1>
+        <div>
+            <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-info">
+                <i class="fas fa-eye"></i> View Details
+            </a>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Rooms
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Edit Room Information</h6>
+                    <span class="badge badge-@GetStatusColor(Model.Status)">
+                        @Model.Status
+                    </span>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post" id="editRoomForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- Basic Information -->
+                                <div class="form-group">
+                                    <label asp-for="RoomTypeId" class="control-label font-weight-bold">Room Type *</label>
+                                    <select asp-for="RoomTypeId" class="form-control" required>
+                                        <option value="">Select Room Type</option>
+                                        @foreach (var roomType in Model.RoomTypes)
+                                        {
+                                            <option value="@roomType.Id" selected="@(roomType.Id == Model.RoomTypeId)">
+                                                @roomType.Name - $@roomType.Price.ToString("N2")/night (Capacity: @roomType.Capacity)
+                                            </option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="RoomTypeId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="RoomNumber" class="control-label font-weight-bold">Room Number *</label>
+                                    <input asp-for="RoomNumber" class="form-control"
+                                           placeholder="e.g., 101, 202, 301"
+                                           onblur="checkRoomNumber()" required>
+                                    <span asp-validation-for="RoomNumber" class="text-danger"></span>
+                                    <small id="roomNumberFeedback" class="form-text"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="Floor" class="control-label font-weight-bold">Floor *</label>
+                                    <input asp-for="Floor" class="form-control"
+                                           placeholder="e.g., 1, 2, 3" required>
+                                    <span asp-validation-for="Floor" class="text-danger"></span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="View" class="control-label font-weight-bold">View *</label>
+                                            <select asp-for="View" class="form-control" required>
+                                                <option value="">Select View</option>
+                                                @foreach (var viewOption in Model.ViewOptions)
+                                                {
+                                                    <option value="@viewOption" selected="@(viewOption == Model.View)">
+                                                        @viewOption
+                                                    </option>
+                                                }
+                                            </select>
+                                            <span asp-validation-for="View" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="Status" class="control-label font-weight-bold">Status *</label>
+                                            <select asp-for="Status" class="form-control" required>
+                                                <option value="">Select Status</option>
+                                                @foreach (var statusOption in Model.StatusOptions)
+                                                {
+                                                    <option value="@statusOption" selected="@(statusOption == Model.Status)">
+                                                        @statusOption
+                                                    </option>
+                                                }
+                                            </select>
+                                            <span asp-validation-for="Status" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <!-- Additional Information -->
+                                <div class="form-group">
+                                    <label asp-for="LastMaintenanceDate" class="control-label font-weight-bold">Last Maintenance Date</label>
+                                    <input asp-for="LastMaintenanceDate" type="date"
+                                           class="form-control"
+                                           value="@(Model.LastMaintenanceDate?.ToString("yyyy-MM-dd"))"
+                                           max="@DateTime.Today.ToString("yyyy-MM-dd")">
+                                    <span asp-validation-for="LastMaintenanceDate" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="AdditionalNotes" class="control-label font-weight-bold">Additional Notes</label>
+                                    <textarea asp-for="AdditionalNotes" class="form-control"
+                                              rows="4" placeholder="Any special notes about this room...">@Model.AdditionalNotes</textarea>
+                                    <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+                                </div>
+
+                                <!-- Quick Actions -->
+                                <div class="card border-left-warning shadow mt-4">
+                                    <div class="card-body">
+                                        <h6 class="font-weight-bold text-warning">
+                                            <i class="fas fa-bolt"></i> Quick Actions
+                                        </h6>
+                                        <div class="d-grid gap-2">
+                                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                                    onclick="confirmDelete()">
+                                                <i class="fas fa-trash"></i> Delete This Room
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-info"
+                                                    onclick="markForMaintenance()">
+                                                <i class="fas fa-tools"></i> Mark for Maintenance
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-success"
+                                                    onclick="setAvailable()">
+                                                <i class="fas fa-check"></i> Set as Available
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary" id="submitButton">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Check room number on load
+            checkRoomNumber();
+
+            // Form validation
+            $('#editRoomForm').submit(function(e) {
+                const roomNumber = $('#RoomNumber').val();
+                if (!roomNumber || roomNumber.trim() === '') {
+                    e.preventDefault();
+                    alert('Please enter a room number.');
+                    return false;
+                }
+
+                // Check if room number exists (excluding current room)
+                if ($('#roomNumberFeedback').hasClass('text-danger')) {
+                    e.preventDefault();
+                    alert('This room number already exists. Please choose a different number.');
+                    return false;
+                }
+
+                return true;
+            });
+        });
+
+        function checkRoomNumber() {
+            const roomNumber = $('#RoomNumber').val();
+            const roomId = $('#Id').val();
+            const feedback = $('#roomNumberFeedback');
+
+            if (!roomNumber) {
+                feedback.text('').removeClass('text-danger text-success');
+                return;
+            }
+
+            // Make AJAX call to check room number
+            $.ajax({
+                url: '@Url.Action("CheckRoomNumberExists", "Rooms")',
+                type: 'POST',
+                data: {
+                    roomNumber: roomNumber,
+                    id: roomId
+                },
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.exists) {
+                        feedback.text('✗ This room number already exists').addClass('text-danger').removeClass('text-success');
+                    } else {
+                        feedback.text('✓ Room number available').addClass('text-success').removeClass('text-danger');
+                    }
+                },
+                error: function() {
+                    feedback.text('Error checking room number').addClass('text-warning');
+                }
+            });
+        }
+
+        function confirmDelete() {
+            const roomNumber = $('#RoomNumber').val();
+            if (confirm(`Are you sure you want to delete Room ${roomNumber}?\n\nThis action cannot be undone.`)) {
+                // Create a form and submit it
+                const form = document.createElement('form');
+                form.method = 'post';
+                form.action = '@Url.Action("Delete")';
+
+                const csrfToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                const idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'id';
+                idInput.value = '@Model.Id';
+
+                const tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = csrfToken;
+
+                form.appendChild(idInput);
+                form.appendChild(tokenInput);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        function markForMaintenance() {
+            $('#Status').val('Maintenance');
+            $('#editRoomForm').submit();
+        }
+
+        function setAvailable() {
+            $('#Status').val('Available');
+            $('#editRoomForm').submit();
+        }
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@functions {
+    private string GetStatusColor(string status)
+    {
+        return status switch
+        {
+            "Available" => "success",
+            "Occupied" => "danger",
+            "Maintenance" => "warning",
+            "Cleaning" => "info",
+            _ => "secondary"
+        };
+    }
+}

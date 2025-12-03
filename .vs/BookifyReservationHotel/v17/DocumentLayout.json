@@ -1,0 +1,613 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\DEPIAssignments\\Final (2)\\Final\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\libman.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\libman.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\usersmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\usersmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\usersmanagement\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\usersmanagement\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\bookingsmanagement\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\bookingsmanagement\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\shared\\_stringhelpers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\shared\\_stringhelpers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\shared\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\shared\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\shared\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\shared\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\shared\\notfound.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\shared\\notfound.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04FBBE2E-C573-4041-9D10-0D403F826EA4}|Bookify.Infrastructure\\Bookify.Infrastructure.csproj|e:\\depiassignments\\final (2)\\final\\bookify.infrastructure\\data\\migrations\\20251203022044_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04FBBE2E-C573-4041-9D10-0D403F826EA4}|Bookify.Infrastructure\\Bookify.Infrastructure.csproj|solutionrelative:bookify.infrastructure\\data\\migrations\\20251203022044_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|e:\\depiassignments\\final (2)\\final\\bookify.core\\dtos\\paymentsummarydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|solutionrelative:bookify.core\\dtos\\paymentsummarydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|e:\\depiassignments\\final (2)\\final\\bookify.core\\dtos\\paymentdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|solutionrelative:bookify.core\\dtos\\paymentdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\controllers\\paymentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\controllers\\paymentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04FBBE2E-C573-4041-9D10-0D403F826EA4}|Bookify.Infrastructure\\Bookify.Infrastructure.csproj|e:\\depiassignments\\final (2)\\final\\bookify.infrastructure\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04FBBE2E-C573-4041-9D10-0D403F826EA4}|Bookify.Infrastructure\\Bookify.Infrastructure.csproj|solutionrelative:bookify.infrastructure\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\payments\\summary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\payments\\summary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\roomtypes\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\rooms\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\rooms\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\rooms\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\rooms\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\rooms\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\rooms\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\reviews\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\reviews\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\reviews\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\reviews\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\payments\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\payments\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\bookingsmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\bookingsmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\dashboard\\occupancyreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\dashboard\\occupancyreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\dashboard\\popularroomtypes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\dashboard\\popularroomtypes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\dashboard\\revenuereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\dashboard\\revenuereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\areas\\admin\\views\\payments\\summary.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\areas\\admin\\views\\payments\\summary.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\extensions\\stringextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\extensions\\stringextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|e:\\depiassignments\\final (2)\\final\\bookifyreservationhotel\\bookifyreservationhotel.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{202BC197-227B-42DC-96A7-4A8C0DCBBB2E}|BookifyReservationHotel\\BookifyReservationHotel.csproj|solutionrelative:bookifyreservationhotel\\bookifyreservationhotel.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|e:\\depiassignments\\final (2)\\final\\bookify.core\\entities\\roomtypeamenity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|solutionrelative:bookify.core\\entities\\roomtypeamenity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|e:\\depiassignments\\final (2)\\final\\bookify.core\\entities\\amenity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A45555-4F50-4FFE-84C2-E6D2A540656D}|Bookify.Core\\Bookify.Core.csproj|solutionrelative:bookify.core\\entities\\amenity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "libman.json",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\libman.json",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\libman.json",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\libman.json",
+              "RelativeToolTip": "BookifyReservationHotel\\libman.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-03T23:48:57.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\launchSettings.json",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\launchSettings.json",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\launchSettings.json",
+              "RelativeToolTip": "BookifyReservationHotel\\launchSettings.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB8AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-03T23:48:49.561Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\appsettings.json",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\appsettings.json",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\appsettings.json",
+              "RelativeToolTip": "BookifyReservationHotel\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-03T22:51:37.531Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewImports.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewImports.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T02:30:29.872Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Index.cshtml",
+              "ViewState": "AgIAAOYAAAAAAAAAAAAIwMoAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T02:29:27.077Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_StringHelpers.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_StringHelpers.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_StringHelpers.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_StringHelpers.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_StringHelpers.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:59:19.515Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAABQBAABAAAAAAAAQwCgBAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:38:43.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Details.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Details.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Details.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\UsersManagement\\Details.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAADwv/QAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:50:01.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Details.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Details.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Details.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Details.cshtml",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:31:37.961Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewStart.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewStart.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T02:30:28.216Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "NotFound.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\NotFound.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\NotFound.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\NotFound.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Shared\\NotFound.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T02:30:26.544Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "20251203022044_InitialCreate.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Infrastructure\\Data\\Migrations\\20251203022044_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Bookify.Infrastructure\\Data\\Migrations\\20251203022044_InitialCreate.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Infrastructure\\Data\\Migrations\\20251203022044_InitialCreate.cs",
+              "RelativeToolTip": "Bookify.Infrastructure\\Data\\Migrations\\20251203022044_InitialCreate.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T02:20:46.01Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PaymentDTOs.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\DTOs\\PaymentDTOs.cs",
+              "RelativeDocumentMoniker": "Bookify.Core\\DTOs\\PaymentDTOs.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\DTOs\\PaymentDTOs.cs",
+              "RelativeToolTip": "Bookify.Core\\DTOs\\PaymentDTOs.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAA4wJMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T00:33:21.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "PaymentService.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Infrastructure\\Services\\PaymentService.cs",
+              "RelativeDocumentMoniker": "Bookify.Infrastructure\\Services\\PaymentService.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Infrastructure\\Services\\PaymentService.cs",
+              "RelativeToolTip": "Bookify.Infrastructure\\Services\\PaymentService.cs",
+              "ViewState": "AgIAALIAAAAAAAAAAAAswMAAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T00:31:54.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PaymentSummaryDto.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\DTOs\\PaymentSummaryDto.cs",
+              "RelativeDocumentMoniker": "Bookify.Core\\DTOs\\PaymentSummaryDto.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\DTOs\\PaymentSummaryDto.cs",
+              "RelativeToolTip": "Bookify.Core\\DTOs\\PaymentSummaryDto.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAswBABAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T00:30:44.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Details.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Details.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Details.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:32:43.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Edit.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Edit.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Edit.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:11:58.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PaymentsController.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Controllers\\PaymentsController.cs",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Controllers\\PaymentsController.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Controllers\\PaymentsController.cs",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Controllers\\PaymentsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAH4AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T00:34:31.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:28:04.968Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Summary.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:53:35.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Create.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Create.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Create.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\RoomTypes\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:30:16.577Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:28:30.599Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Edit.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Edit.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Edit.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:30:59.531Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Create.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Create.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Create.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Rooms\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:54:11.342Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:29:05.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Details.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Details.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Details.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Reviews\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:34:12.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:37:04.141Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:26:49.753Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Index.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Index.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Index.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\BookingsManagement\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:27:37.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "OccupancyReport.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\OccupancyReport.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\OccupancyReport.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\OccupancyReport.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\OccupancyReport.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:50:56.259Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "PopularRoomTypes.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\PopularRoomTypes.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\PopularRoomTypes.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\PopularRoomTypes.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\PopularRoomTypes.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:51:20.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "RevenueReport.cshtml",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\RevenueReport.cshtml",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\RevenueReport.cshtml",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\RevenueReport.cshtml",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Dashboard\\RevenueReport.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T23:50:38.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "StringExtensions.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Extensions\\StringExtensions.cs",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Extensions\\StringExtensions.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Extensions\\StringExtensions.cs",
+              "RelativeToolTip": "BookifyReservationHotel\\Extensions\\StringExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T23:57:32.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Summary.cshtml.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml.cs",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml.cs",
+              "RelativeToolTip": "BookifyReservationHotel\\Areas\\Admin\\Views\\Payments\\Summary.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T00:03:13.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "BookifyReservationHotel.csproj",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\BookifyReservationHotel.csproj",
+              "RelativeDocumentMoniker": "BookifyReservationHotel\\BookifyReservationHotel.csproj",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\BookifyReservationHotel\\BookifyReservationHotel.csproj",
+              "RelativeToolTip": "BookifyReservationHotel\\BookifyReservationHotel.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-02T23:57:03.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "RoomTypeAmenity.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\Entities\\RoomTypeAmenity.cs",
+              "RelativeDocumentMoniker": "Bookify.Core\\Entities\\RoomTypeAmenity.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\Entities\\RoomTypeAmenity.cs",
+              "RelativeToolTip": "Bookify.Core\\Entities\\RoomTypeAmenity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T22:59:28.128Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Amenity.cs",
+              "DocumentMoniker": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\Entities\\Amenity.cs",
+              "RelativeDocumentMoniker": "Bookify.Core\\Entities\\Amenity.cs",
+              "ToolTip": "E:\\DEPIAssignments\\Final (2)\\Final\\Bookify.Core\\Entities\\Amenity.cs",
+              "RelativeToolTip": "Bookify.Core\\Entities\\Amenity.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwBoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T22:50:17.786Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

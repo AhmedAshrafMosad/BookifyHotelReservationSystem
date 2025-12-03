@@ -1,0 +1,337 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.BookingDto>
+@{
+    ViewData["Title"] = "My Bookings";
+    var today = DateTime.Today;
+}
+
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5 text-center">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold text-primary mb-3">
+                <i class="fas fa-calendar-check me-3"></i>My Bookings
+            </h1>
+            <p class="lead text-muted">View and manage all your hotel reservations</p>
+        </div>
+    </div>
+
+    <!-- Success / Error Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-4">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm rounded-4">
+            <i class="fas fa-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var booking in Model.OrderByDescending(b => b.BookingDate))
+            {
+                var status = booking.BookingStatus ?? "Pending";
+                var isCancellable = status == "Confirmed" || status == "Pending";
+                var isUpcoming = booking.CheckInDate.Date >= today;
+                var nights = booking.TotalNights > 0 ? booking.TotalNights : (booking.CheckOutDate.Date - booking.CheckInDate.Date).Days;
+                if (nights <= 0) nights = 1;
+                var daysLeft = (booking.CheckInDate.Date - today).Days;
+
+                <div class="col-lg-6 col-xl-4" data-booking-id="@booking.Id">
+                    <div class="card booking-card h-100 border-0 shadow-lg rounded-4 overflow-hidden position-relative hover-lift">
+                        <!-- Status Badge -->
+                        <div class="position-absolute top-0 end-0 m-3 z-3">
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-semibold
+                                                        @(status == "Confirmed" ? "bg-success" :
+                                                                                      status == "Pending" ? "bg-warning text-dark" :
+                                                                                      status == "Cancelled" ? "bg-danger" :
+                                                                                      status == "CheckedIn" ? "bg-info text-dark" :
+                                                                                      "bg-secondary text-white")">
+                        <i class="fas fa-circle small me-2"></i>@status
+                    </span>
+                </div>
+
+                        <div class="card-body p-4">
+                            <!-- Booking Ref -->
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <small class="text-muted">Reference</small>
+                                    <h5 class="fw-bold text-primary font-monospace mb-0">#BK@(booking.Id.ToString("D6"))</h5>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="far fa-calendar-plus me-1"></i>@booking.BookingDate.ToString("MMM dd, yyyy")
+                                </small>
+                            </div>
+
+                            <!-- Room Name -->
+                            <h4 class="fw-bold mb-2">@booking.RoomTypeName</h4>
+
+                            <!-- Dates -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <div class="bg-light rounded-3 p-3 text-center">
+                                        <small class="text-muted d-block">Check-in</small>
+                                        <strong class="d-block fs-5">@booking.CheckInDate.ToString("MMM dd")</strong>
+                                        <small class="text-muted">@booking.CheckInDate.ToString("yyyy")</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light rounded-3 p-3 text-center">
+                                        <small class="text-muted d-block">Check-out</small>
+                                        <strong class="d-block fs-5">@booking.CheckOutDate.ToString("MMM dd")</strong>
+                                        <small class="text-muted">@booking.CheckOutDate.ToString("yyyy")</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Guests & Nights -->
+                            <div class="d-flex justify-content-between text-muted small mb-3">
+                                <span>
+                                    <i class="fas fa-moon me-1 text-primary"></i>
+                                    @nights Night@(nights == 1 ? "" : "s")
+                                </span>
+                                <span><i class="fas fa-users me-1 text-primary"></i> @booking.NumberOfGuests Guest@(booking.NumberOfGuests == 1 ? "" : "s")</span>
+                            </div>
+
+                            <!-- Total Amount -->
+                            <div class="bg-success bg-opacity-10 rounded-3 p-3 mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">Total Paid</span>
+                                    <h4 class="text-success fw-bold mb-0">$@booking.TotalAmount.ToString("F2")</h4>
+                                </div>
+                            </div>
+
+                            <!-- Upcoming Alert -->
+                    @if (isUpcoming && status == "Confirmed")
+                            {
+                                <div class="alert alert-info py-2 small mb-3">
+                                    Check-in in <strong>@(daysLeft >= 0 ? daysLeft.ToString() : "0") day@(daysLeft == 1 ? "" : "s")</strong>
+                                </div>
+                            }
+
+                            <!-- Cancelled Info -->
+                            @if (status == "Cancelled")
+                            {
+                                <div class="alert alert-danger py-2 small mb-3">
+                                    Cancelled on @booking.CancellationDate?.ToString("MMM dd, yyyy")
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Card Footer - Actions -->
+                        <div class="card-footer bg-white border-0 p-4 pt-0">
+                            <div class="d-grid gap-2">
+                                <a asp-action="Details" asp-route-id="@booking.Id" class="btn btn-primary rounded-pill py-3 fw-semibold">
+                                    View Details
+                                </a>
+
+                                @if (isCancellable && isUpcoming)
+                                {
+                                    <button type="button" class="btn btn-outline-danger rounded-pill py-3 fw-semibold"
+                                            data-bs-toggle="modal" data-bs-target="#cancelModal-@booking.Id">
+                                        Cancel Booking
+                                    </button>
+                                }
+                                else if (!isUpcoming)
+                                {
+                                    <button class="btn btn-secondary rounded-pill py-3" disabled>
+                                        Cannot Cancel (Past Date)
+                                    </button>
+                                }
+                                else if (!isCancellable)
+                                {
+                                    <button class="btn btn-secondary rounded-pill py-3" disabled>
+                                        Not Cancellable
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cancel Confirmation Modal -->
+                    <div class="modal fade" id="cancelModal-@booking.Id" tabindex="-1" aria-labelledby="cancelModalLabel-@booking.Id" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content rounded-4 shadow-lg">
+                                <div class="modal-header border-0">
+                                    <h5 class="modal-title fw-bold text-danger" id="cancelModalLabel-@booking.Id">
+                                        Cancel Booking #BK@(booking.Id.ToString("D6"))
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body py-4">
+                                    <p class="lead mb-2">Are you sure you want to cancel this booking?</p>
+                                    <ul class="text-muted small mb-3">
+                                        <li>Room: <strong>@booking.RoomTypeName</strong></li>
+                                        <li>Dates: <strong>@booking.CheckInDate.ToString("MMM dd") - @booking.CheckOutDate.ToString("MMM dd, yyyy")</strong></li>
+                                        <li>Total: <strong class="text-danger">$@booking.TotalAmount.ToString("F2")</strong></li>
+                                    </ul>
+                                    <div class="alert alert-warning small mt-2 mb-0">
+                                        <strong>Note:</strong> Cancellation may be subject to hotel policy. Refunds depend on timing.
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0">
+                                    <form asp-action="Cancel" asp-route-id="@booking.Id" method="post" class="d-inline cancel-form">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="reason" value="Requested by guest via dashboard" />
+                                        <button type="submit" class="btn btn-danger px-4 cancel-submit" data-booking-id="@booking.Id">
+                                            Yes, Cancel Booking
+                                        </button>
+                                    </form>
+                                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+                                        No, Keep Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h4 class="fw-bold mb-4 text-primary">Booking Summary</h4>
+                        <div class="row text-center">
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-primary bg-opacity-10 rounded-3">
+                                    <h3 class="fw-bold text-primary">@Model.Count()</h3>
+                                    <small>Total Bookings</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-success bg-opacity-10 rounded-3">
+                                    <h3 class="fw-bold text-success">@Model.Count(b => b.BookingStatus == "Confirmed")</h3>
+                                    <small>Confirmed</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-warning bg-opacity-10 rounded-3">
+                                    <h3 class="fw-bold text-warning">@Model.Count(b => (b.BookingStatus == "Confirmed" || b.BookingStatus == "Pending") && b.CheckInDate >= today)</h3>
+                                    <small>Upcoming</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-danger bg-opacity-10 rounded-3">
+                                    <h3 class="fw-bold text-danger">@Model.Count(b => b.BookingStatus == "Cancelled")</h3>
+                                    <small>Cancelled</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-5x text-muted mb-4"></i>
+            <h3 class="fw-bold mb-3">No Bookings Yet</h3>
+            <p class="lead text-muted mb-4">Start your journey – book your first stay today!</p>
+            <a asp-controller="Rooms" asp-action="Index" class="btn btn-primary btn-lg px-5 rounded-pill">
+                Explore Rooms
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .hover-lift {
+        transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
+    }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+        }
+
+    .z-3 {
+        z-index: 3;
+    }
+
+    /* Improve small-screen spacing for cards */
+   
+
+    {
+        padding: 1rem !important;
+    }
+
+    .card-footer {
+        padding: 1rem !important;
+    }
+
+    }
+
+    .booking-card {
+        display: block;
+    }
+    /* default - can be hidden by JS based on sessionStorage */
+</style>
+
+@section Scripts {
+    <script>
+        (function () {
+            // helper to read/write cancelled booking IDs array in sessionStorage
+            function getCancelledIds() {
+                try {
+                    var raw = sessionStorage.getItem('cancelledBookings');
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+            function addCancelledId(id) {
+                var arr = getCancelledIds();
+                if (arr.indexOf(id) === -1) {
+                    arr.push(id);
+                    sessionStorage.setItem('cancelledBookings', JSON.stringify(arr));
+                }
+            }
+
+            // hide cards for cancelled IDs on load
+            function hideCancelledCards() {
+                var arr = getCancelledIds();
+                if (!arr || arr.length === 0) return;
+                arr.forEach(function (id) {
+                    var el = document.querySelector('[data-booking-id=\"' + id + '\"]');
+                    if (el) el.style.display = 'none';
+                });
+            }
+
+            // intercept cancel form submit to store id in sessionStorage
+            function attachCancelInterceptors() {
+                // buttons with class .cancel-submit have data-booking-id attribute
+                var buttons = document.querySelectorAll('.cancel-submit');
+                buttons.forEach(function (btn) {
+                    btn.addEventListener('click', function (e) {
+                        // read booking id from data attribute
+                        var id = btn.getAttribute('data-booking-id');
+                        if (!id) return;
+                        // add to sessionStorage BEFORE the form submits
+                        addCancelledId(id);
+                        // hide the card immediately for better UX
+                        var parent = document.querySelector('[data-booking-id=\"' + id + '\"]');
+                        if (parent) parent.style.display = 'none';
+                        // allow form to submit normally (no preventDefault)
+                    }, { passive: true });
+                });
+            }
+
+            // On load
+            document.addEventListener('DOMContentLoaded', function () {
+                hideCancelledCards();
+                attachCancelInterceptors();
+            });
+        })();
+    </script>
+}

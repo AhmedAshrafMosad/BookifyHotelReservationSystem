@@ -1,0 +1,155 @@
+﻿@{
+    ViewData["Title"] = "Photo Gallery";
+}
+
+<!-- Header -->
+<section class="bg-dark py-5 text-white text-center"
+         style="
+         background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)),
+                     url('https://nursingup.veneto.it/wp-content/uploads/2021/06/Progetto-senza-titolo-1-1024x585.jpg')
+                     center 90%/cover no-repeat;
+         background-attachment: fixed;
+     ">
+    
+    <h1 class="display-5 fw-bold mb-2">Photo Gallery</h1>
+    <p class="lead">Explore our beautiful hotel through pictures</p>
+
+
+</section>
+
+<!-- Filters -->
+<section class="py-4 bg-light text-center">
+    <div class="btn-group">
+        <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="rooms">Rooms</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="dining">Dining</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="spa">Spa</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="pool">Pool</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="events">Events</button>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-3" id="galleryGrid" data-aos="fade-up" data-aos-delay="100">
+
+            <!-- ROOMS -->
+            <div class="col-md-4 gallery-item rooms" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Luxury Room" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Deluxe King Room</h6></div>
+                </div>
+            </div>
+            <div class="col-md-4 gallery-item rooms">
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Executive Suite" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Executive Suite</h6></div>
+                </div>
+            </div>
+            <div class="col-md-4 gallery-item rooms" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Family Room" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Family Suite</h6></div>
+                </div>
+            </div>
+
+            <!-- DINING -->
+            <div class="col-md-6 gallery-item dining" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=900" class="card-img-top" alt="Restaurant" style="height:300px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Main Restaurant</h6></div>
+                </div>
+            </div>
+            <div class="col-md-6 gallery-item dining" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=900" class="card-img-top" alt="Fine Dining" style="height:300px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Fine Dining Area</h6></div>
+                </div>
+            </div>
+
+            <!-- SPA -->
+            <div class="col-md-4 gallery-item spa" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/374148/pexels-photo-374148.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Spa Treatment" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Spa Treatment Room</h6></div>
+                </div>
+            </div>
+            <div class="col-md-4 gallery-item spa" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Relax Area" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Relaxation Area</h6></div>
+                </div>
+            </div>
+            <div class="col-md-4 gallery-item spa" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/853427/pexels-photo-853427.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Sauna" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Sauna & Steam Room</h6></div>
+                </div>
+            </div>
+
+            <!-- POOL -->
+            <div class="col-md-6 gallery-item pool" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=900" class="card-img-top" alt="Outdoor Pool" style="height:300px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Outdoor Pool</h6></div>
+                </div>
+            </div>
+            <div class="col-md-6 gallery-item pool" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=900" class="card-img-top" alt="Poolside" style="height:300px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Poolside Lounge</h6></div>
+                </div>
+            </div>
+
+            <!-- EVENTS -->
+            <div class="col-md-4 gallery-item events" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Wedding" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Wedding Reception</h6></div>
+                </div>
+            </div>
+            <div class="col-md-4 gallery-item events" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Conference" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Conference Room</h6></div>
+                </div>
+            </div>
+            <div class="col-md-4 gallery-item events" >
+                <div class="card border-0 shadow-sm">
+                    <img loading="lazy" src="https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Banquet" style="height:250px;object-fit:cover;">
+                    <div class="card-body text-center"><h6>Banquet Hall</h6></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('[data-filter]');
+            const items = document.querySelectorAll('.gallery-item');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.dataset.filter;
+                    items.forEach(item => {
+                        item.style.display = (filter === 'all' || item.classList.contains(filter)) ? 'block' : 'none';
+                    });
+                });
+            });
+        });
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 900,
+            once: true,
+            offset: 100
+        });
+    </script>
+}

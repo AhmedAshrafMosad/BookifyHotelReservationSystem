@@ -1,0 +1,270 @@
+﻿@model BookifyReservationHotel.Models.ViewModels.Admin.RoomTypeFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Room Type";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Edit Room Type</h1>
+        <div>
+            <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-info">
+                <i class="fas fa-eye"></i> View Details
+            </a>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Edit Room Type Information</h6>
+                    <span class="badge badge-@(Model.IsActive ? "success" : "danger")">
+                        @(Model.IsActive ? "Active" : "Inactive")
+                    </span>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label asp-for="Name" class="control-label font-weight-bold">Room Type Name *</label>
+                                    <input asp-for="Name" class="form-control" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="Description" class="control-label font-weight-bold">Description *</label>
+                                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="PricePerNight" class="control-label font-weight-bold">Price Per Night *</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input asp-for="PricePerNight" class="form-control" />
+                                            </div>
+                                            <span asp-validation-for="PricePerNight" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="Capacity" class="control-label font-weight-bold">Capacity (Guests) *</label>
+                                            <input asp-for="Capacity" class="form-control" />
+                                            <span asp-validation-for="Capacity" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="SizeInSqFt" class="control-label font-weight-bold">Size (sq ft) *</label>
+                                            <input asp-for="SizeInSqFt" class="form-control" />
+                                            <span asp-validation-for="SizeInSqFt" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="SelectedAmenityIds" class="control-label font-weight-bold">Amenities</label>
+                                    <select asp-for="SelectedAmenityIds" asp-items="Model.AvailableAmenities"
+                                            class="form-control select2" multiple="multiple">
+                                    </select>
+                                </div>
+
+                                <div class="form-group form-check">
+                                    <input asp-for="IsActive" class="form-check-input" />
+                                    <label asp-for="IsActive" class="form-check-label font-weight-bold">Active Room Type</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <!-- Statistics Card -->
+                                <div class="card border-left-info shadow mb-3">
+                                    <div class="card-body">
+                                        <h6 class="font-weight-bold text-info">
+                                            <i class="fas fa-chart-bar"></i> Statistics
+                                        </h6>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="text-center">
+                                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalRooms</div>
+                                                    <div class="text-xs">Total Rooms</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="text-center">
+                                                    <div class="h5 mb-0 font-weight-bold text-success">@Model.AvailableRooms</div>
+                                                    <div class="text-xs">Available</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-6">
+                                                <div class="text-center">
+                                                    <div class="h5 mb-0 font-weight-bold text-warning">@Model.TotalBookings</div>
+                                                    <div class="text-xs">Total Bookings</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="text-center">
+                                                    <div class="h5 mb-0 font-weight-bold text-primary">@Model.AverageRating.ToString("N1")</div>
+                                                    <div class="text-xs">Avg Rating</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Info Card -->
+                                <div class="card border-left-secondary shadow">
+                                    <div class="card-body">
+                                        <h6 class="font-weight-bold text-secondary">
+                                            <i class="fas fa-info-circle"></i> Room Type Info
+                                        </h6>
+                                        <p class="mb-1"><small><strong>Created:</strong> @Model.CreatedDate.ToString("MMM dd, yyyy")</small></p>
+                                        <p class="mb-1"><small><strong>Last Updated:</strong> @Model.UpdatedDate.ToString("MMM dd, yyyy")</small></p>
+                                        <p class="mb-0"><small><strong>ID:</strong> @Model.Id</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+
+                            <div class="float-right">
+                                <button type="button" class="btn btn-danger"
+                                        onclick="confirmDelete(@Model.Id, '@Model.Name')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Existing Images -->
+            @if (Model.ExistingImages.Any())
+            {
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Current Images</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @foreach (var image in Model.ExistingImages)
+                            {
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="image-container position-relative">
+                                        <img src="@image.ImageUrl" alt="@image.AltText"
+                                             class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                                        @if (image.IsPrimary)
+                                        {
+                                            <span class="badge badge-success position-absolute" style="top: 5px; left: 5px;">
+                                                Primary
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .select2-container--default .select2-selection--multiple {
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+            min-height: calc(1.5em + 0.75rem + 2px);
+        }
+
+            .select2-container--default .select2-selection--multiple .select2-selection__choice {
+                background-color: #4e73df;
+                border: 1px solid #4e73df;
+                color: white;
+            }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialize Select2
+            $('.select2').select2({
+                placeholder: "Select amenities...",
+                allowClear: true
+            });
+
+            // Form validation
+            $('form').submit(function(e) {
+                let isValid = true;
+
+                $('.form-control:required').each(function() {
+                    if (!$(this).val()) {
+                        isValid = false;
+                        $(this).addClass('is-invalid');
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields.');
+                }
+            });
+        });
+
+        function confirmDelete(id, name) {
+            if (confirm(`Are you sure you want to delete "${name}"?\n\nThis action cannot be undone.`)) {
+                // Create a form and submit it
+                const form = document.createElement('form');
+                form.method = 'post';
+                form.action = '@Url.Action("Delete")';
+
+                const csrfToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                const idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'id';
+                idInput.value = id;
+
+                const tokenInput = document.createElement('input');
+                tokenInput.type = 'hidden';
+                tokenInput.name = '__RequestVerificationToken';
+                tokenInput.value = csrfToken;
+
+                form.appendChild(idInput);
+                form.appendChild(tokenInput);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

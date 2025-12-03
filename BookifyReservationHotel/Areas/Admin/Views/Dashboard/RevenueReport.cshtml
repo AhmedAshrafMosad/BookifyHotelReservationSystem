@@ -1,0 +1,431 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.RevenueReportDto>
+
+@{
+    ViewData["Title"] = "Revenue Report";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var totalRevenue = Model.Sum(r => r.Revenue);
+    var totalBookings = Model.Sum(r => r.BookingsCount);
+    var averageRevenue = totalBookings > 0 ? totalRevenue / totalBookings : 0;
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Revenue Report</h1>
+        <div class="btn-group" role="group">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <button type="button" class="btn btn-success" onclick="exportToExcel()">
+                <i class="fas fa-file-excel"></i> Export Excel
+            </button>
+        </div>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Select Date Range</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="form-inline" id="dateRangeForm">
+                <div class="form-group mr-3 mb-2">
+                    <label class="mr-2">From:</label>
+                    <input type="date" class="form-control" name="startDate"
+                           value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <label class="mr-2">To:</label>
+                    <input type="date" class="form-control" name="endDate"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")">
+                </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                    <i class="fas fa-filter"></i> Apply Filter
+                </button>
+                <button type="button" class="btn btn-secondary mb-2 ml-2" onclick="resetDateRange()">
+                    <i class="fas fa-sync"></i> Reset
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Revenue
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@totalRevenue.ToString("N2")</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Bookings
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@totalBookings</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Average per Booking
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@averageRevenue.ToString("N2")</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Reporting Period
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Count() days</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-alt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue Chart and Table -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Revenue Trend</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Daily Revenue</h6>
+                    <div class="dropdown no-arrow">
+                        <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
+                            <a class="dropdown-item" href="#" onclick="exportTableToCSV()">
+                                <i class="fas fa-file-csv fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Export CSV
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered" id="revenueTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Revenue</th>
+                                    <th>Bookings</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var day in Model.OrderByDescending(r => r.Date))
+                                {
+                                    <tr>
+                                        <td>@day.Date.ToString("MMM dd")</td>
+                                        <td class="text-success">$@day.Revenue.ToString("N2")</td>
+                                        <td>@day.BookingsCount</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Revenue Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Detailed Revenue Report</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day of Week</th>
+                            <th>Revenue</th>
+                            <th>Bookings</th>
+                            <th>Average per Booking</th>
+                            <th>Weekly Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in Model.OrderByDescending(r => r.Date))
+                        {
+                            <tr>
+                                <td>@day.Date.ToString("MMM dd, yyyy")</td>
+                                <td>@day.Date.ToString("dddd")</td>
+                                <td class="text-success font-weight-bold">$@day.Revenue.ToString("N2")</td>
+                                <td>@day.BookingsCount</td>
+                                <td>$@((day.BookingsCount > 0 ? day.Revenue / day.BookingsCount : 0).ToString("N2"))</td>
+                                <td>
+                                    @{
+                                        var avgRevenue = day.BookingsCount > 0 ? day.Revenue / day.BookingsCount : 0;
+                                        var trendClass = avgRevenue > averageRevenue ? "text-success" :
+                                        avgRevenue < averageRevenue ? "text-danger" : "text-warning";
+                                        var trendIcon = avgRevenue > averageRevenue ? "fa-arrow-up" :
+                                        avgRevenue < averageRevenue ? "fa-arrow-down" : "fa-equals";
+                                    }
+                                    <i class="fas @trendIcon @trendClass"></i>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="font-weight-bold">
+                            <td colspan="2">TOTAL</td>
+                            <td class="text-success">$@totalRevenue.ToString("N2")</td>
+                            <td>@totalBookings</td>
+                            <td>$@averageRevenue.ToString("N2")</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .revenue-bar {
+            height: 20px;
+            background: linear-gradient(90deg, #1cc88a, #36b9cc);
+            border-radius: 3px;
+            margin-bottom: 5px;
+        }
+
+        #revenueTable tbody tr:hover {
+            background-color: #f8f9fc;
+            cursor: pointer;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                pageLength: 25,
+                order: [[0, 'desc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+
+            // Initialize Revenue Chart
+            initializeRevenueChart();
+        });
+
+        function initializeRevenueChart() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            const dates = @Html.Raw(Json.Serialize(Model.OrderBy(r => r.Date).Select(r => r.Date.ToString("MMM dd"))));
+            const revenues = @Html.Raw(Json.Serialize(Model.OrderBy(r => r.Date).Select(r => r.Revenue)));
+            const bookings = @Html.Raw(Json.Serialize(Model.OrderBy(r => r.Date).Select(r => r.BookingsCount)));
+
+            const revenueChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: 'Revenue ($)',
+                            data: revenues,
+                            borderColor: '#4e73df',
+                            backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Bookings',
+                            data: bookings,
+                            borderColor: '#1cc88a',
+                            backgroundColor: 'rgba(28, 200, 138, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Revenue ($)'
+                            },
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Bookings'
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label.includes('Revenue')) {
+                                        label += ': $' + context.parsed.y.toFixed(2);
+                                    } else {
+                                        label += ': ' + context.parsed.y;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function resetDateRange() {
+            const today = new Date().toISOString().split('T')[0];
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const thirtyDaysAgoStr = thirtyDaysAgo.toISOString().split('T')[0];
+
+            $('input[name="startDate"]').val(thirtyDaysAgoStr);
+            $('input[name="endDate"]').val(today);
+            $('#dateRangeForm').submit();
+        }
+
+        function exportToExcel() {
+            // Create CSV content
+            let csv = 'Date,Day of Week,Revenue,Bookings,Average per Booking\n';
+
+            @foreach (var day in Model.OrderByDescending(r => r.Date))
+            {
+                    <text>
+                    csv += '@day.Date.ToString("yyyy-MM-dd")' + ',';
+                    csv += '@day.Date.ToString("dddd")' + ',';
+                    csv += '@day.Revenue.ToString("N2")' + ',';
+                    csv += '@day.BookingsCount' + ',';
+                    csv += '@((day.BookingsCount > 0 ? day.Revenue / day.BookingsCount : 0).ToString("N2"))' + '\n';
+                    </text>
+            }
+
+            // Create download link
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'Revenue_Report_' + new Date().toISOString().split('T')[0] + '.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function exportTableToCSV() {
+            let csv = [];
+            const rows = document.querySelectorAll("#revenueTable tr");
+
+            for (let i = 0; i < rows.length; i++) {
+                const row = [], cols = rows[i].querySelectorAll("td, th");
+
+                for (let j = 0; j < cols.length; j++)
+                    row.push(cols[j].innerText);
+
+                csv.push(row.join(","));
+            }
+
+            // Download CSV file
+            downloadCSV(csv.join("\n"), 'Daily_Revenue.csv');
+        }
+
+        function downloadCSV(csv, filename) {
+            const csvFile = new Blob([csv], { type: "text/csv" });
+            const downloadLink = document.createElement("a");
+            downloadLink.download = filename;
+            downloadLink.href = window.URL.createObjectURL(csvFile);
+            downloadLink.style.display = "none";
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+    </script>
+}

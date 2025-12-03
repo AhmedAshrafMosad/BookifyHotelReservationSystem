@@ -1,0 +1,487 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.OccupancyReportDto>
+
+@{
+    ViewData["Title"] = "Occupancy Report";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var averageOccupancy = Model.Any() ? Model.Average(r => r.OccupancyRate) : 0;
+    var maxOccupancy = Model.Any() ? Model.Max(r => r.OccupancyRate) : 0;
+    var minOccupancy = Model.Any() ? Model.Min(r => r.OccupancyRate) : 0;
+    var totalRooms = Model.FirstOrDefault()?.TotalRooms ?? 0;
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Occupancy Report</h1>
+        <div class="btn-group" role="group">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <button type="button" class="btn btn-info" onclick="printReport()">
+                <i class="fas fa-print"></i> Print Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Select Date Range</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="form-inline" id="dateRangeForm">
+                <div class="form-group mr-3 mb-2">
+                    <label class="mr-2">From:</label>
+                    <input type="date" class="form-control" name="startDate"
+                           value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <label class="mr-2">To:</label>
+                    <input type="date" class="form-control" name="endDate"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")">
+                </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                    <i class="fas fa-filter"></i> Apply Filter
+                </button>
+                <button type="button" class="btn btn-secondary mb-2 ml-2" onclick="resetDateRange()">
+                    <i class="fas fa-sync"></i> Reset
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Average Occupancy
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@averageOccupancy.ToString("N1")%</div>
+                            <div class="mt-2">
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar bg-primary" role="progressbar"
+                                         style="width: @averageOccupancy%"
+                                         aria-valuenow="@averageOccupancy"
+                                         aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-bed fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Peak Occupancy
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@maxOccupancy.ToString("N1")%</div>
+                            <div class="small text-success">
+                                <i class="fas fa-arrow-up"></i> Highest recorded
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Low Occupancy
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@minOccupancy.ToString("N1")%</div>
+                            <div class="small text-warning">
+                                <i class="fas fa-arrow-down"></i> Lowest recorded
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Total Rooms
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@totalRooms</div>
+                            <div class="small text-info">
+                                Available for occupancy
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-door-closed fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Occupancy Chart -->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Occupancy Trend</h6>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-sm btn-outline-primary active" onclick="switchChartType('line')">
+                            <i class="fas fa-chart-line"></i> Line
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="switchChartType('bar')">
+                            <i class="fas fa-chart-bar"></i> Bar
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="occupancyChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Occupancy Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Daily Occupancy Details</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day of Week</th>
+                            <th>Occupied Rooms</th>
+                            <th>Total Rooms</th>
+                            <th>Occupancy Rate</th>
+                            <th>Available Rooms</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in Model.OrderByDescending(r => r.Date))
+                        {
+                            var availableRooms = day.TotalRooms - day.OccupiedRooms;
+                            var trendClass = day.OccupancyRate > averageOccupancy ? "text-success" :
+                            day.OccupancyRate < averageOccupancy ? "text-danger" : "text-warning";
+                            var trendIcon = day.OccupancyRate > averageOccupancy ? "fa-arrow-up" :
+                            day.OccupancyRate < averageOccupancy ? "fa-arrow-down" : "fa-equals";
+
+                            <tr>
+                                <td>@day.Date.ToString("MMM dd, yyyy")</td>
+                                <td>@day.Date.ToString("dddd")</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress flex-grow-1 mr-2" style="height: 20px;">
+                                            <div class="progress-bar bg-danger" role="progressbar"
+                                                 style="width: @((day.OccupiedRooms * 100) / day.TotalRooms)%"
+                                                 aria-valuenow="@day.OccupiedRooms"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="@day.TotalRooms">
+                                                @day.OccupiedRooms
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>@day.TotalRooms</td>
+                                <td class="font-weight-bold @trendClass">@day.OccupancyRate.ToString("N1")%</td>
+                                <td class="text-success">@availableRooms</td>
+                                <td>
+                                    <i class="fas @trendIcon @trendClass"></i>
+                                    <small class="text-muted">
+                                        @if (day.OccupancyRate > averageOccupancy)
+                                        {
+                                            <text>+@((day.OccupancyRate - averageOccupancy).ToString("N1"))%</text>
+                                        }
+                                        else if (day.OccupancyRate < averageOccupancy)
+                                        {
+                                            <text>@((day.OccupancyRate - averageOccupancy).ToString("N1"))%</text>
+                                        }
+                                        else
+                                        {
+                                            <text>Average</text>
+                                        }
+                                    </small>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="font-weight-bold">
+                            <td colspan="2">AVERAGE</td>
+                            <td>@(Model.Average(r => r.OccupiedRooms).ToString("N0"))</td>
+                            <td>@totalRooms</td>
+                            <td>@averageOccupancy.ToString("N1")%</td>
+                            <td>@((totalRooms - Model.Average(r => r.OccupiedRooms)).ToString("N0"))</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Occupancy Insights -->
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Occupancy Insights</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-pie pt-4">
+                        <canvas id="occupancyPieChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center small">
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-danger"></i> High Occupancy (> 80%)
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-warning"></i> Medium Occupancy (50-80%)
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-success"></i> Low Occupancy (< 50%)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Weekly Pattern</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Avg Occupancy</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var daysOfWeek = new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+                                foreach (var day in daysOfWeek)
+                                {
+                                    var dayData = Model.Where(r => r.Date.ToString("dddd") == day);
+                                    var avgForDay = dayData.Any() ? dayData.Average(r => r.OccupancyRate) : 0;
+                                    var trendClass = avgForDay > averageOccupancy ? "text-success" :
+                                    avgForDay < averageOccupancy ? "text-danger" : "text-warning";
+                                    var trendIcon = avgForDay > averageOccupancy ? "fa-arrow-up" :
+                                    avgForDay < averageOccupancy ? "fa-arrow-down" : "fa-equals";
+
+                                    <tr>
+                                        <td>@day</td>
+                                        <td class="font-weight-bold @trendClass">@avgForDay.ToString("N1")%</td>
+                                        <td>
+                                            <i class="fas @trendIcon @trendClass"></i>
+                                            @if (avgForDay > averageOccupancy)
+                                            {
+                                                <text>+@((avgForDay - averageOccupancy).ToString("N1"))%</text>
+                                            }
+                                            else if (avgForDay < averageOccupancy)
+                                            {
+                                                <text>@((avgForDay - averageOccupancy).ToString("N1"))%</text>
+                                            }
+                                            else
+                                            {
+                                                <text>Average</text>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let occupancyChart;
+        let occupancyPieChart;
+        let currentChartType = 'line';
+
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                pageLength: 30,
+                order: [[0, 'desc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+
+            // Initialize charts
+            initializeOccupancyChart();
+            initializeOccupancyPieChart();
+        });
+
+        function initializeOccupancyChart() {
+            const ctx = document.getElementById('occupancyChart').getContext('2d');
+            const dates = @Html.Raw(Json.Serialize(Model.OrderBy(r => r.Date).Select(r => r.Date.ToString("MMM dd"))));
+            const occupancyRates = @Html.Raw(Json.Serialize(Model.OrderBy(r => r.Date).Select(r => r.OccupancyRate)));
+
+            occupancyChart = new Chart(ctx, {
+                type: currentChartType,
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Occupancy Rate (%)',
+                        data: occupancyRates,
+                        borderColor: '#4e73df',
+                        backgroundColor: currentChartType === 'bar' ? '#4e73df' : 'rgba(78, 115, 223, 0.1)',
+                        borderWidth: 2,
+                        fill: currentChartType === 'line',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Occupancy Rate (%)'
+                            },
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Occupancy: ' + context.parsed.y.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initializeOccupancyPieChart() {
+            const ctx = document.getElementById('occupancyPieChart').getContext('2d');
+
+            // Calculate categories
+            const highOccupancy = @Model.Count(r => r.OccupancyRate > 80);
+            const mediumOccupancy = @Model.Count(r => r.OccupancyRate >= 50 && r.OccupancyRate <= 80);
+            const lowOccupancy = @Model.Count(r => r.OccupancyRate < 50);
+
+            occupancyPieChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['High (>80%)', 'Medium (50-80%)', 'Low (<50%)'],
+                    datasets: [{
+                        data: [highOccupancy, mediumOccupancy, lowOccupancy],
+                        backgroundColor: ['#e74a3b', '#f6c23e', '#1cc88a'],
+                        hoverBackgroundColor: ['#d62c1a', '#e0a800', '#17a673'],
+                        hoverBorderColor: "rgba(234, 236, 244, 1)",
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyFontColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+                        callbacks: {
+                            label: function(tooltipItem, data) {
+                                const dataset = data.datasets[tooltipItem.datasetIndex];
+                                const total = dataset.data.reduce((previous, current) => previous + current);
+                                const currentValue = dataset.data[tooltipItem.index];
+                                const percentage = Math.floor(((currentValue/total) * 100)+0.5);
+                                return data.labels[tooltipItem.index] + ': ' + currentValue + ' days (' + percentage + '%)';
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                    cutout: 80,
+                },
+            });
+        }
+
+        function switchChartType(type) {
+            currentChartType = type;
+
+            // Update button states
+            $('.btn-group button').removeClass('active');
+            $(`.btn-group button:contains(${type.charAt(0).toUpperCase() + type.slice(1)})`).addClass('active');
+
+            // Destroy and recreate chart
+            if (occupancyChart) {
+                occupancyChart.destroy();
+            }
+            initializeOccupancyChart();
+        }
+
+        function resetDateRange() {
+            const today = new Date().toISOString().split('T')[0];
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const thirtyDaysAgoStr = thirtyDaysAgo.toISOString().split('T')[0];
+
+            $('input[name="startDate"]').val(thirtyDaysAgoStr);
+            $('input[name="endDate"]').val(today);
+            $('#dateRangeForm').submit();
+        }
+
+        function printReport() {
+            window.print();
+        }
+    </script>
+}

@@ -1,0 +1,280 @@
+﻿@model Bookify.Core.DTOs.BookingDto
+
+@{
+    ViewData["Title"] = "Booking Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Booking Details</h1>
+        <div>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Booking Information Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        Booking Information
+                        <span class="badge badge-@GetStatusBadgeClass(Model.BookingStatus) ml-2">
+                            @Model.BookingStatus
+                        </span>
+                    </h6>
+                    <div>
+                        @if (Model.BookingStatus == "Pending" || Model.BookingStatus == "Confirmed")
+                        {
+                            <form method="post" action="@Url.Action("Cancel", new { id = Model.Id })"
+                                  class="d-inline" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-times"></i> Cancel Booking
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="font-weight-bold">Guest Information</h6>
+                            <p><strong>Name:</strong> @Model.UserName</p>
+                            <p><strong>Email:</strong> @Model.UserEmail</p>
+                            <p><strong>Confirmation Code:</strong> @Model.ConfirmationCode</p>
+                            <p><strong>Booking Date:</strong> @Model.BookingDate.ToString("MMM dd, yyyy hh:mm tt")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="font-weight-bold">Stay Details</h6>
+                            <p><strong>Check-in:</strong> @Model.CheckInDate.ToString("MMM dd, yyyy")</p>
+                            <p><strong>Check-out:</strong> @Model.CheckOutDate.ToString("MMM dd, yyyy")</p>
+                            <p><strong>Nights:</strong> @Model.TotalNights</p>
+                            <p><strong>Guests:</strong> @Model.NumberOfGuests</p>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.SpecialRequests))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h6 class="font-weight-bold">Special Requests</h6>
+                                <div class="alert alert-info">
+                                    @Model.SpecialRequests
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.CancellationReason))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h6 class="font-weight-bold text-danger">Cancellation Details</h6>
+                                <p><strong>Reason:</strong> @Model.CancellationReason</p>
+                                <p><strong>Date:</strong> @Model.CancellationDate?.ToString("MMM dd, yyyy hh:mm tt")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Room Information Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Room Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Room Type:</strong> @Model.RoomTypeName</p>
+                            <p><strong>Room Number:</strong> @Model.RoomNumber</p>
+                            <p><strong>Price per Night:</strong> $@Model.TotalAmount</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Total Amount:</strong> <span class="h5 text-primary">$@Model.TotalAmount.ToString("N2")</span></p>
+                            <p><strong>Booking ID:</strong> @Model.Id</p>
+                            <p><strong>Created:</strong> @Model.CreatedDate.ToString("MMM dd, yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Actions Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Booking Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        @if (Model.BookingStatus == "Pending")
+                        {
+                            <form method="post" action="@Url.Action("Confirm", new { id = Model.Id })"
+                                  onsubmit="return confirm('Confirm this booking?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-success btn-block">
+                                    <i class="fas fa-check"></i> Confirm Booking
+                                </button>
+                            </form>
+                        }
+
+                        @if (Model.BookingStatus == "Confirmed")
+                        {
+                            <form method="post" action="@Url.Action("CheckIn", new { id = Model.Id })"
+                                  onsubmit="return confirm('Check-in this guest?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fas fa-sign-in-alt"></i> Check In Guest
+                                </button>
+                            </form>
+                        }
+
+                        @if (Model.BookingStatus == "CheckedIn")
+                        {
+                            <form method="post" action="@Url.Action("CheckOut", new { id = Model.Id })"
+                                  onsubmit="return confirm('Check-out this guest?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-warning btn-block">
+                                    <i class="fas fa-sign-out-alt"></i> Check Out Guest
+                                </button>
+                            </form>
+                        }
+
+                        <a href="mailto:@Model.UserEmail" class="btn btn-info btn-block">
+                            <i class="fas fa-envelope"></i> Contact Guest
+                        </a>
+
+                        <button type="button" class="btn btn-secondary btn-block" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Booking Timeline</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="timeline">
+                        <li class="@(Model.BookingStatus != "Pending" ? "completed" : "")">
+                            <span class="timeline-date">@Model.BookingDate.ToString("MMM dd")</span>
+                            <span class="timeline-title">Booking Created</span>
+                        </li>
+
+                        @if (Model.BookingStatus != "Pending")
+                        {
+                            <li class="@(Model.BookingStatus != "Confirmed" && Model.BookingStatus != "Pending" ? "completed" : "")">
+                                <span class="timeline-date">@Model.CreatedDate.ToString("MMM dd")</span>
+                                <span class="timeline-title">Booking Confirmed</span>
+                            </li>
+                        }
+
+                        @if (Model.BookingStatus == "CheckedIn" || Model.BookingStatus == "Completed")
+                        {
+                            <li class="@(Model.BookingStatus == "Completed" ? "completed" : "current")">
+                                <span class="timeline-date">@Model.CheckInDate.ToString("MMM dd")</span>
+                                <span class="timeline-title">Guest Checked In</span>
+                            </li>
+                        }
+
+                        @if (Model.BookingStatus == "Completed")
+                        {
+                            <li class="completed">
+                                <span class="timeline-date">@Model.CheckOutDate.ToString("MMM dd")</span>
+                                <span class="timeline-title">Guest Checked Out</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .timeline {
+            list-style: none;
+            padding: 0;
+            position: relative;
+        }
+
+            .timeline:before {
+                content: '';
+                position: absolute;
+                left: 15px;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: #e3e6f0;
+            }
+
+            .timeline li {
+                position: relative;
+                padding-left: 40px;
+                margin-bottom: 20px;
+            }
+
+                .timeline li:before {
+                    content: '';
+                    position: absolute;
+                    left: 10px;
+                    top: 5px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background: #ddd;
+                    border: 2px solid #fff;
+                }
+
+                .timeline li.completed:before {
+                    background: #1cc88a;
+                }
+
+                .timeline li.current:before {
+                    background: #4e73df;
+                    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.2);
+                }
+
+        .timeline-date {
+            font-size: 12px;
+            color: #6e707e;
+            display: block;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: #5a5c69;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Add any booking details scripts here
+        });
+    </script>
+}
+
+@functions {
+    private string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "warning",
+            "Confirmed" => "success",
+            "CheckedIn" => "primary",
+            "Completed" => "info",
+            "Cancelled" => "danger",
+            _ => "secondary"
+        };
+    }
+}

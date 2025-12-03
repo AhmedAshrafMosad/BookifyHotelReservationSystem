@@ -1,0 +1,203 @@
+﻿@model BookifyReservationHotel.Models.ViewModels.Bookings.BookingFormViewModel
+@{
+    ViewData["Title"] = "Complete Booking";
+    var guestMultiplier = 1 + 0.2m * (Model.NumberOfGuests - 1);
+    var baseTotal = Model.PricePerNight * Model.TotalNights;
+    var guestExtra = (baseTotal * guestMultiplier) - baseTotal;
+    var subTotal = baseTotal * guestMultiplier;
+    var total = subTotal + Model.ServiceFee + Model.Taxes;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Complete Your Booking</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="RoomTypeId" />
+                        <input type="hidden" name="TotalAmount" value="@Model.TotalAmount" />
+                        <input type="hidden" name="SubTotal" value="@Model.SubTotal" />
+                        <input type="hidden" name="ServiceFee" value="@Model.ServiceFee" />
+                        <input type="hidden" name="Taxes" value="@Model.Taxes" />
+                        <input type="hidden" name="TotalNights" value="@Model.TotalNights" />
+                        <input type="hidden" name="PricePerNight" value="@Model.PricePerNight" />
+
+                        <!-- Room Details-->
+                        <div class="card mb-4 border-0 shadow-lg text-white" style="background: linear-gradient(135deg, #2c3e50, #4b6584);">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">@Model.RoomTypeName</h5>
+                                <p class="card-text text-light">@Model.RoomTypeDescription</p>
+
+                                @if (Model.RoomTypeAmenities?.Any() == true)
+                                {
+                                    <div class="mt-3">
+                                        <h6 class="text-light">Amenities:</h6>
+                                        @foreach (var amenity in Model.RoomTypeAmenities)
+                                        {
+                                            <span class="badge bg-light text-dark me-1 mb-1">@amenity</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!--Booking Details-->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="CheckInDate" class="form-label fw-semibold"></label>
+                                <input asp-for="CheckInDate" class="form-control" type="date" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CheckOutDate" class="form-label fw-semibold"></label>
+                                <input asp-for="CheckOutDate" class="form-control" type="date" readonly />
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="NumberOfGuests" class="form-label fw-semibold"></label>
+                                <input asp-for="NumberOfGuests" class="form-control" type="number" readonly />
+                            </div>
+                        </div>
+
+                        <!-- price-->
+                        @{
+                            var guestMultiplier = 1 + 0.2m * (@Model.NumberOfGuests - 1);
+                            var baseTotal = @Model.PricePerNight * @Model.TotalNights;
+                            var guestExtra = (baseTotal * guestMultiplier) - baseTotal;
+                            var subTotal = baseTotal * guestMultiplier;
+                            var total = subTotal + @Model.ServiceFee + @Model.Taxes;
+                        }
+
+                        <div class="mt-4 p-4 bg-light rounded">
+                            <h6 class="fw-semibold mb-3">
+                                <i class="fas fa-receipt me-2"></i>Price Breakdown
+                            </h6>
+                            <div class="small">
+
+                                <!-- Service Fee -->
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>
+                                        @Model.TotalNights night@(Model.TotalNights > 1 ? "s" : "")
+                                        × $@Model.PricePerNight.ToString("0.00")
+                                        × @Model.NumberOfGuests guest@(Model.NumberOfGuests > 1 ? "s" : "")
+                                        @if (Model.NumberOfGuests > 1)
+                                        {
+                                            <span class="text-muted">($@guestExtra.ToString("0.00") extra)</span>
+                                        }
+                                    </span>
+                                    <span id="subtotalLine">$@subTotal.ToString("0.00")</span>
+                                </div>
+
+                                <hr class="my-3" />
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Service Fee</span>
+                                    <span>@Model.ServiceFee.ToString("C")</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Taxes & Fees</span>
+                                    <span>@Model.Taxes.ToString("C")</span>
+                                </div>
+
+                                <hr />
+                                <div class="d-flex justify-content-between fw-bold fs-6">
+                                    <span>Total</span>
+                                    <span class="text-success" id="finalTotal">@total.ToString("C")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- buttons-->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                                <i class="fas fa-credit-card me-2"></i>Confirm Booking
+                            </button>
+                            <a href="@Url.Action("Index", "Rooms")" class="btn btn-outline-secondary w-100 mt-2">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Rooms
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- side summary-->
+        <div class="col-lg-4">
+            <div class="card shadow-lg border-0 sticky-top" style="top: 100px;">
+                <div class="card-body text-center">
+                    @if (Model.RoomTypeImages?.Any() == true)
+                    {
+                        <img src="@Model.RoomTypeImages.First()" class="img-fluid rounded mb-3" alt="@Model.RoomTypeName" style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                             class="img-fluid rounded mb-3" alt="Hotel Room" style="height: 200px; object-fit: cover;" />
+                    }
+
+                    <h5 class="fw-bold text-primary">@Model.RoomTypeName</h5>
+                    <p class="text-muted small">@Model.RoomTypeDescription</p>
+                    <hr />
+                    <div class="fw-bold text-success fs-5" id="sideSubtotal">
+                        Total (After Fees): @total.ToString("C")
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const pricePerNight = parseFloat("@Model.PricePerNight");
+            const nights = parseInt("@Model.TotalNights");
+            const serviceFee = parseFloat("@Model.ServiceFee");
+            const taxes = parseFloat("@Model.Taxes");
+
+            const guestsInput = document.querySelector('input[name="NumberOfGuests"]');
+            const breakdownLine = document.getElementById("breakdownLine");
+            const subtotalLine = document.getElementById("subtotalLine");
+            const finalTotal = document.getElementById("finalTotal");
+            const sideSubtotal = document.getElementById("sideSubtotal");
+
+            const totalHiddenInput = document.querySelector('input[name="TotalAmount"]');
+            const subTotalHiddenInput = document.querySelector('input[name="SubTotal"]');
+
+            function updatePrice() {
+                const guests = parseInt(guestsInput.value || "1");
+                const nightsText = nights > 1 ? "nights" : "night";
+                const guestsText = guests > 1 ? "guests" : "guest";
+
+                const guestMultiplier = 1 + 0.2 * (guests - 1);
+                const baseTotal = pricePerNight * nights;
+                const guestExtra = (baseTotal * guestMultiplier) - baseTotal;
+                const subTotal = baseTotal * guestMultiplier;
+                const total = subTotal + serviceFee + taxes;
+
+
+                breakdownLine.innerHTML = `
+                    ${nights} ${nightsText} × $${pricePerNight.toFixed(2)} × ${guests} ${guestsText}
+                    ${guests > 1 ? `<span class="text-muted">(+ $${guestExtra.toFixed(2)} extra)</span>` : ""}
+                `;
+                subtotalLine.textContent = `$${subTotal.toFixed(2)}`;
+                finalTotal.textContent = `$${total.toFixed(2)}`;
+                sideSubtotal.textContent = `Total (After Fees): $${total.toFixed(2)}`;
+
+                subTotalHiddenInput.value = subTotal.toFixed(2);
+                totalHiddenInput.value = total.toFixed(2);
+            }
+
+            updatePrice();
+            guestsInput.addEventListener("change", updatePrice);
+        });
+    </script>
+}

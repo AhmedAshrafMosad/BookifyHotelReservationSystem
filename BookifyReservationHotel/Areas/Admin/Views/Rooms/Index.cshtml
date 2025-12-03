@@ -1,0 +1,298 @@
+﻿@model IEnumerable<BookifyReservationHotel.Models.ViewModels.Admin.RoomManagementViewModel>
+
+@{
+    ViewData["Title"] = "Rooms Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    // Helper function
+    string Truncate(string value, int maxLength)
+    {
+        if (string.IsNullOrEmpty(value)) return value;
+        return value.Length <= maxLength ? value : value.Substring(0, maxLength) + "...";
+    }
+
+    // Helper function for status color
+    string GetStatusColor(string status)
+    {
+        return status switch
+        {
+            "Available" => "success",
+            "Occupied" => "danger",
+            "Maintenance" => "warning",
+            "Cleaning" => "secondary",
+            _ => "secondary"
+        };
+    }
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Rooms Management</h1>
+        <a href="@Url.Action("Create")" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Add New Room
+        </a>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filter Rooms</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <select class="form-control" id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Cleaning">Cleaning</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" id="filterFloor">
+                        <option value="">All Floors</option>
+                        <option value="1">1st Floor</option>
+                        <option value="2">2nd Floor</option>
+                        <option value="3">3rd Floor</option>
+                        <option value="4">4th Floor</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" id="filterRoomType">
+                        <option value="">All Room Types</option>
+                        @{
+                            var roomTypeNames = Model.Select(r => new { r.RoomTypeId, r.RoomTypeName }).Distinct();
+                            foreach (var roomType in roomTypeNames)
+                            {
+                                <option value="@roomType.RoomTypeId">@roomType.RoomTypeName</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary btn-block" id="applyFilter">
+                        <i class="fas fa-filter"></i> Apply Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rooms Grid -->
+    <div class="row" id="roomsContainer">
+        @foreach (var room in Model)
+        {
+            <div class="col-xl-3 col-md-4 col-sm-6 mb-4" data-status="@room.Status"
+                 data-floor="@room.Floor" data-roomtype="@room.RoomTypeId">
+                <div class="card border-left-@GetStatusColor(room.Status) shadow h-100">
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <span class="badge badge-@GetStatusColor(room.Status) mb-2">
+                                @room.Status
+                            </span>
+                            <h5 class="card-title text-primary">Room @room.RoomNumber</h5>
+                            <p class="card-text text-muted">
+                                <i class="fas fa-home"></i> @room.RoomTypeName<br>
+                                <i class="fas fa-layer-group"></i> Floor @room.Floor<br>
+                                <i class="fas fa-eye"></i> @room.View
+                            </p>
+                        </div>
+
+                        <div class="room-stats mb-3">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="h6 mb-0">@room.TotalBookings</div>
+                                    <small class="text-muted">Bookings</small>
+                                </div>
+                                <div class="col-6">
+                                    <div class="h6 mb-0">@room.ActiveBookings</div>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (room.LastMaintenanceDate.HasValue)
+                        {
+                            <div class="maintenance-info mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-tools"></i>
+                                    Last maintenance: @room.LastMaintenanceDate.Value.ToString("MMM dd, yyyy")
+                                </small>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(room.AdditionalNotes))
+                        {
+                            <div class="additional-notes mb-3">
+                                <small class="text-info">
+                                    <i class="fas fa-sticky-note"></i>
+                                    @Truncate(room.AdditionalNotes, 50)
+                                </small>
+                            </div>
+                        }
+
+                        <div class="btn-group w-100" role="group">
+                            <a href="@Url.Action("Details", new { id = room.Id })"
+                               class="btn btn-info btn-sm" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="@Url.Action("Edit", new { id = room.Id })"
+                               class="btn btn-warning btn-sm" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+
+                            <!-- Status Dropdown -->
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-secondary btn-sm dropdown-toggle"
+                                        data-toggle="dropdown" title="Change Status">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <form method="post" action="@Url.Action("UpdateStatus", new { id = room.Id })">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="status" value="Available">
+                                        <button type="submit" class="dropdown-item @(room.Status == "Available" ? "active" : "")">
+                                            <span class="badge badge-success mr-2"></span> Available
+                                        </button>
+                                    </form>
+                                    <form method="post" action="@Url.Action("UpdateStatus", new { id = room.Id })">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="status" value="Occupied">
+                                        <button type="submit" class="dropdown-item @(room.Status == "Occupied" ? "active" : "")">
+                                            <span class="badge badge-danger mr-2"></span> Occupied
+                                        </button>
+                                    </form>
+                                    <form method="post" action="@Url.Action("UpdateStatus", new { id = room.Id })">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="status" value="Maintenance">
+                                        <button type="submit" class="dropdown-item @(room.Status == "Maintenance" ? "active" : "")">
+                                            <span class="badge badge-warning mr-2"></span> Maintenance
+                                        </button>
+                                    </form>
+                                    <form method="post" action="@Url.Action("UpdateStatus", new { id = room.Id })">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="status" value="Cleaning">
+                                        <button type="submit" class="dropdown-item @(room.Status == "Cleaning" ? "active" : "")">
+                                            <span class="badge badge-secondary mr-2"></span> Cleaning
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <form method="post" action="@Url.Action("Delete", new { id = room.Id })"
+                                  class="d-inline" onsubmit="return confirm('Delete this room?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">
+                            Updated: @room.UpdatedDate.ToString("MMM dd, yyyy")
+                        </small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- No Results Message -->
+    <div id="noResults" class="text-center py-5" style="display: none;">
+        <i class="fas fa-door-closed fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">No rooms found</h4>
+        <p class="text-muted">Try changing your filter criteria</p>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .room-stats {
+            border-top: 1px solid #e3e6f0;
+            border-bottom: 1px solid #e3e6f0;
+            padding: 10px 0;
+        }
+
+        .dropdown-menu form {
+            margin: 0;
+        }
+
+        .dropdown-item {
+            cursor: pointer;
+        }
+
+            .dropdown-item.active {
+                background-color: #4e73df;
+                color: white;
+            }
+
+        .card.border-left-success {
+            border-left-color: #1cc88a !important;
+        }
+
+        .card.border-left-danger {
+            border-left-color: #e74a3b !important;
+        }
+
+        .card.border-left-warning {
+            border-left-color: #f6c23e !important;
+        }
+
+        .card.border-left-secondary {
+            border-left-color: #858796 !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Filter functionality
+            $('#applyFilter').click(function() {
+                const status = $('#filterStatus').val();
+                const floor = $('#filterFloor').val();
+                const roomType = $('#filterRoomType').val();
+
+                let visibleCount = 0;
+
+                $('#roomsContainer > div').each(function() {
+                    const $room = $(this);
+                    const roomStatus = $room.data('status');
+                    const roomFloor = $room.data('floor');
+                    const roomTypeId = $room.data('roomtype');
+
+                    const statusMatch = !status || roomStatus === status;
+                    const floorMatch = !floor || roomFloor === floor;
+                    const typeMatch = !roomType || roomTypeId.toString() === roomType;
+
+                    if (statusMatch && floorMatch && typeMatch) {
+                        $room.show();
+                        visibleCount++;
+                    } else {
+                        $room.hide();
+                    }
+                });
+
+                // Show/hide no results message
+                if (visibleCount === 0) {
+                    $('#noResults').show();
+                } else {
+                    $('#noResults').hide();
+                }
+            });
+
+            // Initialize with all rooms visible
+            $('#applyFilter').click();
+
+            // Status change confirmation
+            $('form[action*="UpdateStatus"] button[type="submit"]').click(function(e) {
+                const status = $(this).closest('form').find('input[name="status"]').val();
+                const roomNumber = $(this).closest('.card').find('.card-title').text().trim();
+
+                return confirm(`Change Room ${roomNumber} status to ${status}?`);
+            });
+        });
+    </script>
+}

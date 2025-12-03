@@ -1,0 +1,214 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.BookingDto>
+
+@{
+    ViewData["Title"] = "Bookings Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    <!-- Changed -->
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Bookings Management</h1>
+        <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Add New Booking
+        </a>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filter Bookings</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="form-inline">
+                <div class="form-group mr-3 mb-2">
+                    <input type="text" class="form-control" name="confirmationCode"
+                           placeholder="Confirmation Code" value="@ViewBag.ConfirmationCode">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <select class="form-control" name="status">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="CheckedIn">Checked In</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <input type="date" class="form-control" name="fromDate"
+                           placeholder="From Date">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <input type="date" class="form-control" name="toDate"
+                           placeholder="To Date">
+                </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary mb-2 ml-2">
+                    <i class="fas fa-sync"></i> Reset
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">All Bookings</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Confirmation #</th>
+                            <th>Guest</th>
+                            <th>Room</th>
+                            <th>Check-In</th>
+                            <th>Check-Out</th>
+                            <th>Nights</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td>@booking.ConfirmationCode</td>
+                                <td>
+                                    <strong>@booking.UserName</strong><br>
+                                    <small>@booking.UserEmail</small>
+                                </td>
+                                <td>
+                                    @booking.RoomTypeName<br>
+                                    <small>Room @booking.RoomNumber</small>
+                                </td>
+                                <td>@booking.CheckInDate.ToString("MMM dd, yyyy")</td>
+                                <td>@booking.CheckOutDate.ToString("MMM dd, yyyy")</td>
+                                <td>@booking.TotalNights</td>
+                                <td>$@booking.TotalAmount.ToString("N2")</td>
+                                <td>
+                                    <span class="badge badge-@GetStatusBadgeClass(booking.BookingStatus)">
+                                        @booking.BookingStatus
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Details", new { id = booking.Id })"
+                                           class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+
+                                        @if (booking.BookingStatus == "Pending" || booking.BookingStatus == "Confirmed")
+                                        {
+                                            <form method="post" action="@Url.Action("Confirm", new { id = booking.Id })"
+                                                  class="d-inline" onsubmit="return confirm('Confirm this booking?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-success btn-sm">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (booking.BookingStatus == "Confirmed")
+                                        {
+                                            <form method="post" action="@Url.Action("CheckIn", new { id = booking.Id })"
+                                                  class="d-inline" onsubmit="return confirm('Check-in this guest?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-sign-in-alt"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (booking.BookingStatus == "CheckedIn")
+                                        {
+                                            <form method="post" action="@Url.Action("CheckOut", new { id = booking.Id })"
+                                                  class="d-inline" onsubmit="return confirm('Check-out this guest?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-sign-out-alt"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (booking.BookingStatus == "Pending" || booking.BookingStatus == "Confirmed")
+                                        {
+                                            <button type="button" class="btn btn-danger btn-sm"
+                                                    data-toggle="modal" data-target="#cancelModal-@booking.Id">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+
+                                            <!-- Cancel Modal -->
+                                            <div class="modal fade" id="cancelModal-@booking.Id" tabindex="-1" role="dialog">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">Cancel Booking</h5>
+                                                            <button type="button" class="close" data-dismiss="modal">
+                                                                <span>&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <form method="post" action="@Url.Action("Cancel", new { id = booking.Id })">
+                                                            @Html.AntiForgeryToken()
+                                                            <div class="modal-body">
+                                                                <div class="form-group">
+                                                                    <label>Reason for Cancellation</label>
+                                                                    <textarea name="reason" class="form-control"
+                                                                      rows="3" required></textarea>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                        data-dismiss="modal">
+                                                                    Close
+                                                                </button>
+                                                                <button type="submit" class="btn btn-danger">
+                                                                    Cancel Booking
+                                                                </button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                pageLength: 25,
+                order: [[3, 'desc']]
+            });
+        });
+    </script>
+}
+
+@functions {
+    private string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "warning",
+            "Confirmed" => "success",
+            "CheckedIn" => "primary",
+            "Completed" => "info",
+            "Cancelled" => "danger",
+            _ => "secondary"
+        };
+    }
+}

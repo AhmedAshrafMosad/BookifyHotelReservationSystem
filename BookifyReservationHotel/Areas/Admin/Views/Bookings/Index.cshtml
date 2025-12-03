@@ -1,0 +1,143 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.BookingDto>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5 fw-bold">My Bookings</h1>
+        <a href="@Url.Action("Index", "Rooms")" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>New Booking
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+            <h3 class="text-muted">No Bookings Yet</h3>
+            <p class="text-muted">You haven't made any bookings yet. Start by exploring our rooms!</p>
+            <a href="@Url.Action("Index", "Rooms")" class="btn btn-primary mt-3">Browse Rooms</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var booking in Model)
+            {
+                <div class="col-lg-6 col-xl-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden hover-lift">
+                        <!-- Header -->
+                        <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                            <h5 class="mb-0 fw-bold">@booking.RoomTypeName</h5>
+                            <span class="badge @GetStatusBadgeClass(booking.BookingStatus)">@booking.BookingStatus</span>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body">
+                            <div class="mb-3 d-flex justify-content-between">
+                                <div>
+                                    <small class="text-muted">Check-in</small>
+                                    <div class="fw-semibold">@booking.CheckInDate.ToString("MMM dd, yyyy")</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Check-out</small>
+                                    <div class="fw-semibold">@booking.CheckOutDate.ToString("MMM dd, yyyy")</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex justify-content-between">
+                                <div>
+                                    <small class="text-muted">Guests</small>
+                                    <div class="fw-semibold">@booking.NumberOfGuests</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Total</small>
+                                    <div class="fw-semibold text-success">@booking.TotalAmount.ToString("C")</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">Confirmation Code</small>
+                                <div class="fw-semibold font-monospace">@booking.ConfirmationCode</div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(booking.SpecialRequests))
+                            {
+                                <div class="alert alert-info py-2 mb-0 small">
+                                    <i class="fas fa-comment-dots me-1"></i>@booking.SpecialRequests
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="card-footer bg-white border-0 d-flex gap-2 flex-wrap">
+                            <a href="@Url.Action("Details", new { id = booking.Id })" class="btn btn-outline-primary btn-sm flex-fill">View Details</a>
+                            @if (booking.BookingStatus == "Confirmed" || booking.BookingStatus == "Pending")
+                            {
+                                <button type="button" class="btn btn-outline-danger btn-sm flex-fill"
+                                        data-bs-toggle="modal" data-bs-target="#cancelModal@(booking.Id)">
+                                    Cancel
+                                </button>
+                            }
+                            <a href="@Url.Action("Print", new { id = booking.Id })" class="btn btn-outline-secondary btn-sm flex-fill" target="_blank">
+                                <i class="fas fa-print me-1"></i>Print
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cancel Modal -->
+                    <div class="modal fade" id="cancelModal@(booking.Id)" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content rounded-4 shadow-lg">
+                                <div class="modal-header border-0">
+                                    <h5 class="modal-title fw-bold text-danger">Cancel Booking</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Are you sure you want to cancel this booking?</p>
+                                    <form asp-action="Cancel" method="post" id="cancelForm@(booking.Id)">
+                                        <input type="hidden" name="id" value="@booking.Id" />
+                                        <div class="mb-3">
+                                            <label for="reason@(booking.Id)" class="form-label">Reason for cancellation:</label>
+                                            <textarea class="form-control" id="reason@(booking.Id)" name="reason" rows="3" required></textarea>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer border-0">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" form="cancelForm@(booking.Id)" class="btn btn-danger">Confirm Cancellation</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@functions {
+    public string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Confirmed" => "bg-success text-white",
+            "Pending" => "bg-warning text-dark",
+            "Cancelled" => "bg-danger text-white",
+            "Completed" => "bg-info text-dark",
+            _ => "bg-secondary text-white"
+        };
+    }
+}
+
+<style>
+    .hover-lift {
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+</style>

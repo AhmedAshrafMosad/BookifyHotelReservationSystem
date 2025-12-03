@@ -1,0 +1,253 @@
+﻿@model BookifyReservationHotel.Models.ViewModels.Shared.ContactViewModel
+
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- Page Header -->
+<section class="bg-dark py-5 text-white" style="
+         background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)),
+                     url('https://nursingup.veneto.it/wp-content/uploads/2021/06/Progetto-senza-titolo-1-1024x585.jpg')
+                     center 90%/cover no-repeat;
+         background-attachment: fixed;
+     ">
+    >
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+                <p class="lead">We're here to help you plan your perfect stay</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form & Info -->
+<section class="py-5" >
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-envelope me-2"></i>Send us a Message</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Name" class="form-label fw-bold">Full Name</label>
+                                    <input asp-for="Name" class="form-control" placeholder="Enter your full name">
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="Email" class="form-label fw-bold">Email Address</label>
+                                    <input asp-for="Email" class="form-control" placeholder="Enter your email">
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="PhoneNumber" class="form-label fw-bold">Phone Number (Optional)</label>
+                                    <input asp-for="PhoneNumber" class="form-control" placeholder="Enter your phone number">
+                                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="Subject" class="form-label fw-bold">Subject</label>
+                                    <input asp-for="Subject" class="form-control" placeholder="Enter message subject">
+                                    <span asp-validation-for="Subject" class="text-danger small"></span>
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="Message" class="form-label fw-bold">Message</label>
+                                    <textarea asp-for="Message" class="form-control" rows="5" placeholder="Tell us how we can help you..."></textarea>
+                                    <span asp-validation-for="Message" class="text-danger small"></span>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-light py-3">
+                        <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i>Contact Information</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="contact-info">
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-map-marker-alt fa-lg text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Address</h6>
+                                    <p class="text-muted mb-0">
+                                        123 Luxury Avenue<br>
+                                        Downtown District<br>
+                                        City, State 12345
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-phone fa-lg text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Phone</h6>
+                                    <p class="text-muted mb-0">
+                                        +1 (555) 123-4567<br>
+                                        <small>24/7 Customer Service</small>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-envelope fa-lg text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Email</h6>
+                                    <p class="text-muted mb-0">
+                                        info@bookifyhotel.com<br>
+                                        reservations@bookifyhotel.com
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-info rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-clock fa-lg text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Front Desk Hours</h6>
+                                    <p class="text-muted mb-0">
+                                        24 Hours / 7 Days<br>
+                                        Always available for you
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-5 bg-light" data-aos="fade-up" data-aos-delay="100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-light py-3">
+                        <h4 class="mb-0"><i class="fas fa-map me-2"></i>Find Us</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- Google Maps Embed - Alexandria Seafront Hotel -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27116.89622324846!2d29.9186464!3d31.2000924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c49126710fd3%3A0x4c88c9b48dd1ea86!2sAlexandria%20Corniche!5e0!3m2!1sen!2seg!4v1699000000000"
+                                width="100%"
+                                height="400"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5" data-aos="fade-up" data-aos-delay="100">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-6 fw-bold mb-3">Frequently Asked Questions</h2>
+                <p class="lead text-muted">Quick answers to common questions</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What time is check-in and check-out?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Check-in time is 3:00 PM and check-out time is 11:00 AM. Early check-in and late check-out may be available upon request, subject to availability.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Do you offer airport transportation?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we offer airport transportation services. Please contact our concierge at least 24 hours in advance to arrange pickup.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Is parking available at the hotel?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we offer both valet and self-parking options. Parking fees apply. Electric vehicle charging stations are also available.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Are pets allowed?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We are a pet-friendly hotel! Pets up to 50 lbs are welcome with an additional cleaning fee. Please inform us in advance.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 900,
+        once: true,
+        offset: 100
+    });
+</script>

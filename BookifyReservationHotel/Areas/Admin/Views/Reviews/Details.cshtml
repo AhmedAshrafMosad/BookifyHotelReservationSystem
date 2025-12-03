@@ -1,0 +1,178 @@
+﻿@model Bookify.Core.DTOs.ReviewDto
+
+@{
+    ViewData["Title"] = "Review Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Review Details</h1>
+        <div>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Review Content Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Review Content</h6>
+                    <span class="badge badge-@(Model.IsApproved ? "success" : "warning")">
+                        @(Model.IsApproved ? "Approved" : "Pending")
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="review-header mb-4">
+                        <h4>@Model.Title</h4>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rating mr-3">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="fas fa-star @(i <= Model.Rating ? "text-warning" : "text-muted") fa-lg"></i>
+                                }
+                                <span class="ml-2 h5">@Model.Rating/5</span>
+                            </div>
+                            <div class="text-muted">
+                                <i class="fas fa-user"></i> @Model.UserName
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-content mb-4">
+                        <h6 class="font-weight-bold">Review:</h6>
+                        <div class="alert alert-light border">
+                            @Model.Comment
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="font-weight-bold">Room Type:</h6>
+                            <p>@Model.RoomTypeName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="font-weight-bold">Reviewer:</h6>
+                            <p>@Model.UserName</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Actions Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Review Actions</h6>
+                </div>
+                <div class="card-body">
+                    @if (!Model.IsApproved)
+                    {
+                        <div class="d-grid gap-2 mb-3">
+                            <form method="post" action="@Url.Action("Approve", new { id = Model.Id })"
+                                  onsubmit="return confirm('Approve this review?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-success btn-block">
+                                    <i class="fas fa-check"></i> Approve Review
+                                </button>
+                            </form>
+
+                            <form method="post" action="@Url.Action("Reject", new { id = Model.Id })"
+                                  onsubmit="return confirm('Reject this review? It will be deleted.');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-block">
+                                    <i class="fas fa-times"></i> Reject Review
+                                </button>
+                            </form>
+                        </div>
+                    }
+
+                    <div class="d-grid gap-2">
+                        <form method="post" action="@Url.Action("Delete", new { id = Model.Id })"
+                              onsubmit="return confirm('Delete this review?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-secondary btn-block">
+                                <i class="fas fa-trash"></i> Delete Review
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Review Information</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-borderless">
+                        <tr>
+                            <td><strong>Review ID:</strong></td>
+                            <td>@Model.Id</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rating:</strong></td>
+                            <td>
+                                <span class="badge badge-warning">
+                                    @Model.Rating/5
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status:</strong></td>
+                            <td>
+                                <span class="badge badge-@(Model.IsApproved ? "success" : "warning")">
+                                    @(Model.IsApproved ? "Approved" : "Pending")
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Submitted:</strong></td>
+                            <td>@Model.CreatedDate.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last Updated:</strong></td>
+                            <td>@(Model.UpdatedDate?.ToString("MMM dd, yyyy") ?? "Never")</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .rating {
+            color: #ffc107;
+        }
+
+        .review-header {
+            border-bottom: 1px solid #e3e6f0;
+            padding-bottom: 15px;
+        }
+
+        .review-content {
+            border-bottom: 1px solid #e3e6f0;
+            padding-bottom: 15px;
+        }
+
+        .alert-light {
+            background-color: #f8f9fc;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Add any review details scripts here
+        });
+    </script>
+}

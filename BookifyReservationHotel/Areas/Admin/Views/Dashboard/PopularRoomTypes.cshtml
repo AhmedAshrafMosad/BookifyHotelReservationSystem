@@ -1,0 +1,572 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.PopularRoomTypeDto>
+
+@{
+    ViewData["Title"] = "Popular Room Types";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var totalBookings = Model.Sum(r => r.BookingsCount);
+    var totalRevenue = Model.Sum(r => r.TotalRevenue);
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Popular Room Types</h1>
+        <div class="btn-group" role="group">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <button type="button" class="btn btn-primary" onclick="exportToPDF()">
+                <i class="fas fa-file-pdf"></i> Export PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Select Date Range</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <select class="form-control" id="timePeriod" onchange="updateTimePeriod()">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <div class="col-md-6" id="customDateRange" style="display: none;">
+                    <div class="form-inline">
+                        <div class="form-group mr-2">
+                            <input type="date" class="form-control" id="customStartDate"
+                                   value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")">
+                        </div>
+                        <div class="form-group mr-2">
+                            <span>to</span>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" class="form-control" id="customEndDate"
+                                   value="@DateTime.Today.ToString("yyyy-MM-dd")">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-primary btn-block" onclick="applyFilter()">
+                        <i class="fas fa-filter"></i> Apply
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Bookings
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@totalBookings</div>
+                            <div class="mt-2">
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar bg-primary" role="progressbar"
+                                         style="width: 100%"
+                                         aria-valuenow="@totalBookings"
+                                         aria-valuemin="0"
+                                         aria-valuemax="@totalBookings"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Revenue
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">$@totalRevenue.ToString("N2")</div>
+                            <div class="small text-success">
+                                <i class="fas fa-dollar-sign"></i> Total from top room types
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-money-bill-wave fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Room Types Analyzed
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Count()</div>
+                            <div class="small text-info">
+                                <i class="fas fa-home"></i> Different room types
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-pie fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Avg Bookings per Type
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @((Model.Any() ? totalBookings / Model.Count() : 0).ToString("N0"))
+                            </div>
+                            <div class="small text-warning">
+                                <i class="fas fa-chart-bar"></i> Average bookings
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calculator fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Room Types Chart -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Room Type Performance</h6>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-sm btn-outline-primary active" onclick="switchChartData('bookings')">
+                            Bookings
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="switchChartData('revenue')">
+                            Revenue
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="roomTypeChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Market Share</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-pie pt-4">
+                        <canvas id="marketShareChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center small">
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-primary"></i> Most Popular
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-success"></i> Others
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Types Ranking -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Room Types Ranking</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Room Type</th>
+                            <th>Bookings</th>
+                            <th>Revenue</th>
+                            <th>Market Share</th>
+                            <th>Avg Revenue per Booking</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int rank = 1;
+                            foreach (var roomType in Model.OrderByDescending(r => r.BookingsCount))
+                            {
+                                var marketShare = totalBookings > 0 ? (roomType.BookingsCount * 100) / totalBookings : 0;
+                                var avgRevenue = roomType.BookingsCount > 0 ? roomType.TotalRevenue / roomType.BookingsCount : 0;
+                                var performanceClass = marketShare > 20 ? "text-success" :
+                                marketShare > 10 ? "text-warning" : "text-info";
+
+                                <tr>
+                                    <td>
+                                        <span class="badge badge-primary" style="font-size: 1.1em;">#@rank</span>
+                                    </td>
+                                    <td class="font-weight-bold">@roomType.RoomTypeName</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress flex-grow-1 mr-2" style="height: 20px;">
+                                                <div class="progress-bar bg-info" role="progressbar"
+                                                     style="width: @((roomType.BookingsCount * 100) / (totalBookings > 0 ? totalBookings : 1))%"
+                                                     aria-valuenow="@roomType.BookingsCount"
+                                                     aria-valuemin="0"
+                                                     aria-valuemax="@totalBookings">
+                                                    @roomType.BookingsCount
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-success font-weight-bold">$@roomType.TotalRevenue.ToString("N2")</td>
+                                    <td class="@performanceClass font-weight-bold">@marketShare.ToString("N1")%</td>
+                                    <td>$@avgRevenue.ToString("N2")</td>
+                                    <td>
+                                        @if (rank == 1)
+                                        {
+                                            <span class="badge badge-success">
+                                                <i class="fas fa-trophy"></i> Top Performer
+                                            </span>
+                                        }
+                                        else if (rank <= 3)
+                                        {
+                                            <span class="badge badge-warning">
+                                                <i class="fas fa-medal"></i> High Performer
+                                            </span>
+                                        }
+                                        else if (rank <= 5)
+                                        {
+                                            <span class="badge badge-info">
+                                                <i class="fas fa-star"></i> Good Performer
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">
+                                                <i class="fas fa-chart-line"></i> Average
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                                rank++;
+                            }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="font-weight-bold">
+                            <td colspan="2">TOTAL / AVERAGE</td>
+                            <td>@totalBookings</td>
+                            <td>$@totalRevenue.ToString("N2")</td>
+                            <td>100%</td>
+                            <td>$@((totalBookings > 0 ? totalRevenue / totalBookings : 0).ToString("N2"))</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Insights -->
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Revenue Contribution</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Room Type</th>
+                                    <th>Revenue Share</th>
+                                    <th>Contribution</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var roomType in Model.OrderByDescending(r => r.TotalRevenue))
+                                {
+                                    var revenueShare = totalRevenue > 0 ? (roomType.TotalRevenue * 100) / totalRevenue : 0;
+
+                                    <tr>
+                                        <td>@roomType.RoomTypeName</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 mr-2" style="height: 15px;">
+                                                    <div class="progress-bar bg-success" role="progressbar"
+                                                         style="width: @revenueShare.ToString("N1")%"
+                                                         aria-valuenow="@revenueShare"
+                                                         aria-valuemin="0"
+                                                         aria-valuemax="100"></div>
+                                                </div>
+                                                <span class="text-success font-weight-bold">@revenueShare.ToString("N1")%</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-success">$@roomType.TotalRevenue.ToString("N2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Recommendations</h6>
+                </div>
+                <div class="card-body">
+                    <div class="recommendations">
+                        @if (Model.Any())
+                        {
+                            var topRoomType = Model.OrderByDescending(r => r.BookingsCount).First();
+                            var bottomRoomType = Model.OrderBy(r => r.BookingsCount).First();
+
+                            <div class="alert alert-success">
+                                <h6><i class="fas fa-bullhorn"></i> Top Performer</h6>
+                                <p class="mb-0">
+                                    <strong>@topRoomType.RoomTypeName</strong> is your most popular room type with
+                                    @topRoomType.BookingsCount bookings and $@topRoomType.TotalRevenue.ToString("N2") revenue.
+                                    Consider promoting it more or creating similar offerings.
+                                </p>
+                            </div>
+
+                            <div class="alert alert-warning">
+                                <h6><i class="fas fa-exclamation-triangle"></i> Needs Attention</h6>
+                                <p class="mb-0">
+                                    <strong>@bottomRoomType.RoomTypeName</strong> has the lowest bookings.
+                                    Consider special promotions, package deals, or reviewing pricing strategy.
+                                </p>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-lightbulb"></i> Optimization Tip</h6>
+                                <p class="mb-0">
+                                    Consider creating bundle packages combining popular room types with additional services
+                                    to increase average revenue per booking.
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let roomTypeChart;
+        let marketShareChart;
+        let currentChartData = 'bookings';
+
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                pageLength: 10,
+                order: [[1, 'asc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+
+            // Initialize charts
+            initializeRoomTypeChart();
+            initializeMarketShareChart();
+        });
+
+        function initializeRoomTypeChart() {
+            const ctx = document.getElementById('roomTypeChart').getContext('2d');
+            const roomTypes = @Html.Raw(Json.Serialize(Model.Select(r => r.RoomTypeName)));
+            const bookings = @Html.Raw(Json.Serialize(Model.Select(r => r.BookingsCount)));
+            const revenues = @Html.Raw(Json.Serialize(Model.Select(r => r.TotalRevenue)));
+
+            roomTypeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: roomTypes,
+                    datasets: [{
+                        label: currentChartData === 'bookings' ? 'Bookings' : 'Revenue ($)',
+                        data: currentChartData === 'bookings' ? bookings : revenues,
+                        backgroundColor: currentChartData === 'bookings' ? '#4e73df' : '#1cc88a',
+                        borderColor: currentChartData === 'bookings' ? '#4e73df' : '#1cc88a',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: currentChartData === 'bookings' ? 'Number of Bookings' : 'Revenue ($)'
+                            },
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (currentChartData === 'bookings') {
+                                        return 'Bookings: ' + context.parsed.y;
+                                    } else {
+                                        return 'Revenue: $' + context.parsed.y.toFixed(2);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initializeMarketShareChart() {
+            const ctx = document.getElementById('marketShareChart').getContext('2d');
+            const roomTypes = @Html.Raw(Json.Serialize(Model.Select(r => r.RoomTypeName)));
+            const bookings = @Html.Raw(Json.Serialize(Model.Select(r => r.BookingsCount)));
+
+            // Take top 3 and group others
+            const topRoomTypes = roomTypes.slice(0, 3);
+            const topBookings = bookings.slice(0, 3);
+            const otherBookings = bookings.slice(3).reduce((a, b) => a + b, 0);
+
+            const labels = [...topRoomTypes, 'Others'];
+            const data = [...topBookings, otherBookings];
+            const backgroundColors = ['#4e73df', '#1cc88a', '#36b9cc', '#858796'];
+
+            marketShareChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        hoverBackgroundColor: backgroundColors.map(color => color + 'CC'),
+                        hoverBorderColor: "rgba(234, 236, 244, 1)",
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyFontColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+                        callbacks: {
+                            label: function(tooltipItem, data) {
+                                const dataset = data.datasets[tooltipItem.datasetIndex];
+                                const total = dataset.data.reduce((previous, current) => previous + current);
+                                const currentValue = dataset.data[tooltipItem.index];
+                                const percentage = Math.floor(((currentValue/total) * 100)+0.5);
+                                return data.labels[tooltipItem.index] + ': ' + currentValue + ' bookings (' + percentage + '%)';
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                    cutout: 80,
+                },
+            });
+        }
+
+        function switchChartData(dataType) {
+            currentChartData = dataType;
+
+            // Update button states
+            $('.btn-group button').removeClass('active');
+            $(`.btn-group button:contains(${dataType.charAt(0).toUpperCase() + dataType.slice(1)})`).addClass('active');
+
+            // Update chart
+            if (roomTypeChart) {
+                roomTypeChart.destroy();
+            }
+            initializeRoomTypeChart();
+        }
+
+        function updateTimePeriod() {
+            const period = $('#timePeriod').val();
+            const customRange = $('#customDateRange');
+
+            if (period === 'custom') {
+                customRange.show();
+            } else {
+                customRange.hide();
+            }
+        }
+
+        function applyFilter() {
+            const period = $('#timePeriod').val();
+            let startDate, endDate;
+
+            if (period === 'custom') {
+                startDate = $('#customStartDate').val();
+                endDate = $('#customEndDate').val();
+            } else {
+                const days = parseInt(period);
+                endDate = new Date().toISOString().split('T')[0];
+                startDate = new Date();
+                startDate.setDate(startDate.getDate() - days);
+                startDate = startDate.toISOString().split('T')[0];
+            }
+
+            // Reload page with new dates
+            window.location.href = '@Url.Action("PopularRoomTypes")?startDate=' + startDate + '&endDate=' + endDate;
+        }
+
+        function exportToPDF() {
+            // This would typically use a PDF generation library
+            // For now, we'll trigger the browser's print dialog
+            window.print();
+        }
+    </script>
+}

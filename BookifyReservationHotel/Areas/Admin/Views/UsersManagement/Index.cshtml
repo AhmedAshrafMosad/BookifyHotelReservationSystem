@@ -1,0 +1,321 @@
+﻿@model List<BookifyReservationHotel.Models.ViewModels.Admin.UserManagementViewModel>
+
+@{
+    ViewData["Title"] = "Users Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Users Management</h1>
+        <div class="btn-group" role="group">
+            <a href="#" class="btn btn-sm btn-outline-primary">
+                <i class="fas fa-download fa-sm"></i> Export
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Users
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Count</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Active Users
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @Model.Count(u => u.IsActive)
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Admins
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @Model.Count(u => u.Role == "Admin")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-shield fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Customers
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @Model.Count(u => u.Role == "Customer")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-tag fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">All Users</h6>
+            <div class="d-flex">
+                <input type="text" id="searchInput" class="form-control form-control-sm mr-2" 
+                       placeholder="Search users..." style="width: 200px;">
+                <select id="roleFilter" class="form-control form-control-sm mr-2" style="width: 150px;">
+                    <option value="">All Roles</option>
+                    <option value="Admin">Admins</option>
+                    <option value="Customer">Customers</option>
+                    <option value="Manager">Managers</option>
+                    <option value="Staff">Staff</option>
+                </select>
+                <select id="statusFilter" class="form-control form-control-sm" style="width: 150px;">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="usersTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Contact</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Member Since</th>
+                            <th>Statistics</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle bg-primary text-white mr-3">
+                                            @GetInitials(user.FirstName, user.LastName)
+                                        </div>
+                                        <div>
+                                            <strong>@user.FirstName @user.LastName</strong><br>
+                                            <small class="text-muted">ID: @user.Id.Substring(0, 8)...</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div>
+                                        <div><i class="fas fa-envelope mr-1"></i> @user.Email</div>
+                                        @if (!string.IsNullOrEmpty(user.PhoneNumber))
+                                        {
+                                            <div><i class="fas fa-phone mr-1"></i> @user.PhoneNumber</div>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-@GetRoleBadgeClass(user.Role)">
+                                        @user.Role
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (user.IsActive)
+                                    {
+                                        <span class="badge badge-success">
+                                            <i class="fas fa-check-circle"></i> Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger">
+                                            <i class="fas fa-ban"></i> Inactive
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <div>@user.CreatedDate.ToString("MMM dd, yyyy")</div>
+                                    @if (user.LastLoginDate.HasValue)
+                                    {
+                                        <small class="text-muted">
+                                            Last login: @user.LastLoginDate.Value.ToString("MMM dd")
+                                        </small>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="small">
+                                        <div><i class="fas fa-calendar-check mr-1"></i> @user.TotalBookings bookings</div>
+                                        <div><i class="fas fa-money-bill-wave mr-1"></i> $@user.TotalSpent.ToString("N2")</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="@Url.Action("Details", new { id = user.Id })" 
+                                           class="btn btn-primary" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="mailto:@user.Email" 
+                                           class="btn btn-info" title="Send Email">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                        @if (User.Identity.Name != user.Email)
+                                        {
+                                            @if (user.IsActive)
+                                            {
+                                                <form method="post" asp-action="ToggleStatus" asp-route-id="@user.Id" 
+                                                      class="d-inline" onsubmit="return confirm('Deactivate this user?');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-warning" title="Deactivate">
+                                                        <i class="fas fa-user-slash"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <form method="post" asp-action="ToggleStatus" asp-route-id="@user.Id" 
+                                                      class="d-inline" onsubmit="return confirm('Activate this user?');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-success" title="Activate">
+                                                        <i class="fas fa-user-check"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .table td {
+            vertical-align: middle;
+        }
+        
+        .btn-group .btn {
+            margin-right: 3px;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Initialize DataTable
+            var table = $('#usersTable').DataTable({
+                pageLength: 10,
+                order: [[4, 'desc']],
+                language: {
+                    search: "Search:",
+                    lengthMenu: "Show _MENU_ users",
+                    info: "Showing _START_ to _END_ of _TOTAL_ users"
+                }
+            });
+            
+            // Search functionality
+            $('#searchInput').on('keyup', function() {
+                table.search(this.value).draw();
+            });
+            
+            // Role filter
+            $('#roleFilter').on('change', function() {
+                var role = $(this).val();
+                if (role) {
+                    table.column(2).search('^' + role + '$', true, false).draw();
+                } else {
+                    table.column(2).search('').draw();
+                }
+            });
+            
+            // Status filter
+            $('#statusFilter').on('change', function() {
+                var status = $(this).val();
+                if (status === 'active') {
+                    table.column(3).search('Active', true, false).draw();
+                } else if (status === 'inactive') {
+                    table.column(3).search('Inactive', true, false).draw();
+                } else {
+                    table.column(3).search('').draw();
+                }
+            });
+        });
+    </script>
+}
+
+@functions {
+    string GetInitials(string firstName, string lastName)
+    {
+        return $"{firstName[0]}{lastName[0]}".ToUpper();
+    }
+    
+    string GetRoleBadgeClass(string role)
+    {
+        return role.ToLower() switch
+        {
+            "admin" => "danger",
+            "manager" => "warning",
+            "staff" => "info",
+            "customer" => "success",
+            _ => "secondary"
+        };
+    }
+}

@@ -1,0 +1,112 @@
+﻿@model IEnumerable<Bookify.Core.DTOs.RoomTypeDto>
+
+@{
+    ViewData["Title"] = "Room Types";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    // Helper function
+    string Truncate(string value, int maxLength)
+    {
+        if (string.IsNullOrEmpty(value)) return value;
+        return value.Length <= maxLength ? value : value.Substring(0, maxLength) + "...";
+    }
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Room Types</h1>
+        <a href="@Url.Action("Create")" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Add New Room Type
+        </a>
+    </div>
+
+    <!-- Room Types Grid -->
+    <div class="row">
+        @foreach (var roomType in Model)
+        {
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    @roomType.Name
+                                    @if (!roomType.IsActive)
+                                    {
+                                        <span class="badge badge-danger ml-2">Inactive</span>
+                                    }
+                                </div>
+                                <div class="mb-1">
+                                    <span class="text-gray-800">$@roomType.PricePerNight.ToString("N2")/night</span>
+                                    <span class="ml-3"><i class="fas fa-user"></i> @roomType.Capacity guests</span>
+                                </div>
+                                <div class="mb-2 text-sm text-gray-600">
+                                    @Truncate(roomType.Description, 100)
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-muted">
+                                            <i class="fas fa-bed"></i> @roomType.AvailableRooms/@roomType.TotalRooms rooms
+                                        </small>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                        <small class="text-muted">
+                                            <i class="fas fa-star text-warning"></i> @roomType.AverageRating.ToString("N1")
+                                            (@roomType.TotalReviews reviews)
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Details", new { id = roomType.Id })"
+                                           class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("Edit", new { id = roomType.Id })"
+                                           class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form method="post" action="@Url.Action("ToggleStatus", new { id = roomType.Id })"
+                                              class="d-inline" onsubmit="return confirm('Change status?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-@(roomType.IsActive ? "secondary" : "success") btn-sm">
+                                                <i class="fas fa-@(roomType.IsActive ? "ban" : "check")"></i>
+                                            </button>
+                                        </form>
+                                        <form method="post" action="@Url.Action("Delete", new { id = roomType.Id })"
+                                              class="d-inline" onsubmit="return confirm('Delete this room type?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                @if (roomType.ImageUrls != null && roomType.ImageUrls.Any())
+                                {
+                                    <img src="@roomType.ImageUrls.First()"
+                                         alt="@roomType.Name"
+                                         style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
+                                }
+                                else
+                                {
+                                    <i class="fas fa-home fa-2x text-gray-300"></i>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Add any room type specific scripts here
+        });
+    </script>
+}
